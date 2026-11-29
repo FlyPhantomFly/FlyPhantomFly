@@ -27,7 +27,7 @@
 <br/>
 
 <a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com/?lines=i+break+phones+on+purpose;parrot+os%3A+oneplus%3A+opencode;asking+llms+questions+they%27d+rather+not+answer;but+in+the+end+they+answer+anyway;reverse+engineering%3A+everything+confesses+eventually&font=JetBrains+Mono&size=26&color=2F789F&center=true&vCenter=true&width=700&height=50&duration=5000&pause=1000" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com/?lines=i+break+phones+on+purpose;parrot+os%3A+oneplus%3A+opencode;asking+llms+questions+they%27d+rather+not+answer;but+in+the+end+they+answer+anyway;reverse+engineering%3A+everything+confesses+eventually&font=JetBrains+Mono&size=24&color=2F789F&center=true&vCenter=true&width=700&height=50&duration=5000&pause=1000" alt="Typing SVG" />
 </a>
 
 <br/>
