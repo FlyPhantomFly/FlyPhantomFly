@@ -56,7 +56,7 @@ the rest of the time something gets disassembled. carefully. mostly legally.
 
 phantom@parrot:~$ ps aux | grep -i passion
 USER              COMMAND
-android           roms --kernels --kernelsu --adb-surgery --smali
+android           roms --kernels --kernelsu --dexfile-surgery --smali
 parrot-linux      kde-desktop --pentest-toolbox
 llm-research      ablation --evals --local-inference --token-burning
 reverse-eng       apk --elf --firmware --everything-is-reversible
@@ -65,7 +65,7 @@ phantom@parrot:~$ history | tail -4
   101  adb shell su -c "curiosity > warranty"
   102  parrot-upgrade && echo "still flying"
   103  python ablation.py --model small --tokens too-many =]
-  104  r2 -A target.bin   //read the disassembly, not the docs
+  104  ida --fan
 
 phantom@parrot:~$ logout
 Connection to github closed by phantom. [process exited 0]
@@ -81,21 +81,14 @@ Connection to github closed by phantom. [process exited 0]
 
 - custom roms and kernels, flashed irresponsibly
 - KernelSU + Neozygisk + Vector.
-- frida, objection and smali surgery on device. apps get unpacked where they live
+- frida, renef, objection and smali surgery
 - packers and protections are just puzzles with extra steps
 - my phone often hates me
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=androidstudio,kotlin,java,c,cpp" alt="Android skills" />
-  </a>
-</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/KernelSU-root-1D5180?style=for-the-badge&logo=kernelsu&logoColor=white&labelColor=0D1117" alt="KernelSU" />
   <img src="https://img.shields.io/badge/Neozygisk-zygisk-1D5180?style=for-the-badge&labelColor=0D1117" alt="Neozygisk" />
   <img src="https://img.shields.io/badge/Termux-pocket%20linux-1D5180?style=for-the-badge&logo=termux&logoColor=white&labelColor=0D1117" alt="Termux" />
-  <img src="https://img.shields.io/badge/LineageOS-ROMs-1D5180?style=for-the-badge&logo=lineageos&logoColor=white&labelColor=0D1117" alt="LineageOS" />
 </p>
 
 ---
@@ -104,8 +97,8 @@ Connection to github closed by phantom. [process exited 0]
 
 > APKs, ELFs, firmware. sooner or later everything confesses.
 
-- jadx, ida and frida for apks.
-- radare2, ida assist, unicorn and edbg for binaries, plus packers that fight back
+- jadx, ida, frida and renef for apks.
+- radare2, ida assist, unicorn, rax and edbg for binaries, plus packers that fight back
 - binwalk, dissect and volatility for firmware and memory forensics
 - wireshark, mitm and burp for traffic. the network never lies for long
 
@@ -131,12 +124,6 @@ Connection to github closed by phantom. [process exited 0]
 - somewhere there's a script that rebuilds all of this from a bare ISO, if only I could find it
 
 <p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=linux,git" alt="Parrot / Linux skills" />
-  </a>
-</p>
-
-<p align="center">
   <a href="https://parrotsec.org"><img src="https://img.shields.io/badge/Parrot%20Security%20OS-daily%20driver-1D5180?style=for-the-badge&logo=parrotsecurity&logoColor=white&labelColor=0D1117" alt="Parrot Security OS" /></a>
   <img src="https://img.shields.io/badge/Debian-the%20base-1D5180?style=for-the-badge&logo=debian&logoColor=white&labelColor=0D1117" alt="Debian" />
 </p>
@@ -151,12 +138,6 @@ Connection to github closed by phantom. [process exited 0]
 - evals over vibes. what the model does, not what the model claims
 - ablation speaks louder ;)
 - prompt injection, jailbreak taxonomy, and defenses that actually hold
-
-<p align="center">
-  <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=py" alt="AI / ML skills" />
-  </a>
-</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Hugging%20Face-models-1D5180?style=for-the-badge&logo=huggingface&logoColor=white&labelColor=0D1117" alt="Hugging Face" />
@@ -228,7 +209,7 @@ Connection to github closed by phantom. [process exited 0]
 <br/>
 
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:081831,100:12345F&height=90&section=footer&text=%24%20exit&fontSize=25&fontColor=E6EDF3&fontAlignY=50" width="100%" alt="$ exit" />
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:081831,100:12345F&height=90&section=footer&text=%24%20exit&fontSize=40&fontColor=E6EDF3&fontAlignY=50" width="100%" alt="$ exit" />
 </div>
 
 <div align="center">
