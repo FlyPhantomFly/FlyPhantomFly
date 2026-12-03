@@ -86,7 +86,6 @@ Connection to github closed by phantom. [process exited 0]
 - custom roms and kernels, flashed irresponsibly
 - KernelSU + Neozygisk + Vector.
 - frida, renef, objection and smali surgery
-- packers and protections are just puzzles with extra steps
 - my phone often hates me
 
 <p align="center">
@@ -104,25 +103,11 @@ Connection to github closed by phantom. [process exited 0]
 - jadx, ida, frida and renef for apks.
 - radare2, ida assist, unicorn, rax and edbg for binaries, plus packers that fight back
 - binwalk, dissect and volatility for firmware and memory forensics
-- wireshark, mitm and burp for traffic. the network never lies for long
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Ghidra-SRE-1D5180?style=for-the-badge&logo=ghidra&logoColor=white&labelColor=0D1117" alt="Ghidra" />
-  <img src="https://img.shields.io/badge/IDA%20Pro-decompiler-1D5180?style=for-the-badge&labelColor=0D1117" alt="IDA Pro" />
-  <img src="https://img.shields.io/badge/IDA%20Assist-AI%20copilot-1D5180?style=for-the-badge&labelColor=0D1117" alt="IDA Assist" />
-  <img src="https://img.shields.io/badge/radare2-cli-1D5180?style=for-the-badge&logo=radare2&logoColor=white&labelColor=0D1117" alt="radare2" />
-  <img src="https://img.shields.io/badge/Frida-hooks-1D5180?style=for-the-badge&logo=frida&logoColor=white&labelColor=0D1117" alt="Frida" />
-</p>
-
-<p align="center">
-  <sub>for interop, security research, and making software behave.</sub>
-</p>
+- wireshark, mitm and burp for traffic
 
 ---
 
 ## the parrot setup
-
-> full time Parrot Security OS.
 
 - parrot security installed on metal
 - somewhere there's a script that rebuilds all of this from a bare ISO, if only I could find it
@@ -136,18 +121,10 @@ Connection to github closed by phantom. [process exited 0]
 
 ## llm research
 
-> small models, big questions, and hardware that wasn't supposed to do this.
-
 - fine tuning small models on hardware that has no business running them
 - evals over vibes. what the model does, not what the model claims
 - ablation speaks louder ;)
 - prompt injection, jailbreak taxonomy, and defenses that actually hold
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Hugging%20Face-models-1D5180?style=for-the-badge&logo=huggingface&logoColor=white&labelColor=0D1117" alt="Hugging Face" />
-  <img src="https://img.shields.io/badge/Ollama-local%20LLM-1D5180?style=for-the-badge&logo=ollama&logoColor=white&labelColor=0D1117" alt="Ollama" />
-  <img src="https://img.shields.io/badge/ablation-studies-1D5180?style=for-the-badge&labelColor=0D1117" alt="Ablation studies" />
-</p>
 
 ---
 
@@ -217,5 +194,5 @@ Connection to github closed by phantom. [process exited 0]
 </div>
 
 <div align="center">
-  <sub>built on Parrot Security OS, animated nightly by GitHub Actions. no javascript, no trackers, just svg</sub>
+  <sub>built on parrot security os, animated nightly by github actions. just svg and cron</sub>
 </div>

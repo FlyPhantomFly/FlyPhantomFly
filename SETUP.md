@@ -155,11 +155,14 @@ at skillicons.dev (note: Python is `py`, Android Studio is
 `androidstudio`, Scikit-learn is `sklearn`).
 
 **Tool badges**: `img.shields.io/badge/<LABEL>-<VALUE>-<COLOR>?style=for-the-badge&logo=<slug>`
-- every logo slug used here (ghidra, radare2, frida, kernelsu,
-termux, lineageos, debian, zsh, parrotsecurity, huggingface, ollama,
-…) has been live-verified to exist in simple-icons. badges without an
-official logo (IDA Pro, IDA Assist, Neozygisk, ablation) render as
-plain text badges on purpose.
+- every logo slug used here (kernelsu, termux, parrotsecurity,
+debian, github) has been live-verified to exist in simple-icons.
+badges without an official logo (Neozygisk) render as plain text
+badges on purpose.
+- the reverse engineering and llm research badge rows were removed
+(2026-12) on purpose: the bullet lists above them already name the
+tools, and the profile reads less templated without the repetition.
+if you ever want them back, they're in git history.
 
 ---
 
