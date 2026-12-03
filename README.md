@@ -2,18 +2,22 @@
      FlyPhantomFly, github profile readme
 
      github strips js and css from readmes, so the moving parts here
-     are server rendered svg plus two github actions:
+     are server rendered svg plus three github actions:
 
        - capsule-render: flat twilight banner + $ exit footer
          (no animation, colors sampled from the profile photo)
        - readme-typing-svg: the typing loop
        - streak-stats: the animated ring
+       - stats cards: .github/workflows/stats-cards.yml, committed
+         to profile/ (the public vercel stats instance is paused,
+         so the cards are rendered at build time instead)
        - contribution snake: .github/workflows/snake.yml, pushed to
          the output branch
        - 3d wall: .github/workflows/profile-3d.yml, committed to
          profile-3d-contrib/
 
-     the snake and the wall show up after the first workflow run.
+     the stats cards, the snake and the wall show up after the
+     first workflow run.
      palette, sampled from the avatar photo:
        #1D5180 steel mist, #2F789F highlight, banner #081831 to #12345F
      ═══════════════════════════════════════════════════════════════════ -->
@@ -151,10 +155,10 @@ Connection to github closed by phantom. [process exited 0]
 
 <div align="center">
   <a href="https://github.com/FlyPhantomFly">
-    <img height="165" src="https://github-readme-stats.vercel.app/api?username=FlyPhantomFly&show_icons=true&include_all_commits=true&count_private=true&bg_color=0D1117&title_color=2F789F&icon_color=1D5180&text_color=C9D1D9&border_color=1D5180&ring_color=2F789F" alt="FlyPhantomFly's GitHub stats" />
+    <img height="165" src="./profile/stats.svg" alt="FlyPhantomFly's GitHub stats" />
   </a>
   <a href="https://github.com/FlyPhantomFly?tab=repositories">
-    <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=FlyPhantomFly&layout=compact&langs_count=8&bg_color=0D1117&title_color=2F789F&text_color=C9D1D9&border_color=1D5180" alt="Top languages" />
+    <img height="165" src="./profile/top-langs.svg" alt="Top languages" />
   </a>
 </div>
 
@@ -175,7 +179,7 @@ Connection to github closed by phantom. [process exited 0]
 
 <div align="center">
   <a href="https://github.com/PhantomThreads?tab=repositories">
-    <img height="130" src="https://github-readme-stats.vercel.app/api/top-langs/?username=PhantomThreads&layout=compact&langs_count=8&bg_color=0D1117&title_color=2F789F&text_color=C9D1D9&border_color=1D5180" alt="PhantomThreads top languages" />
+    <img height="130" src="./profile/top-langs-phantomthreads.svg" alt="PhantomThreads top languages" />
   </a>
 </div>
 

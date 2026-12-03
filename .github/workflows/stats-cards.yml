@@ -1,0 +1,76 @@
+# ─────────────────────────────────────────────────────────────────
+#  Stats cards — GitHub stats + top languages, rendered at build
+#  time by stats-organization/github-readme-stats-action and
+#  committed to ./profile/ on this branch.
+#
+#  Why not the live API? The public github-readme-stats.vercel.app
+#  instance is paused (DEPLOYMENT_PAUSED — the project lost its
+#  Vercel sponsorship in 2024 and the maintainer says to expect
+#  downtime). Build-time rendering has no live endpoint to fail:
+#  the README embeds the committed SVGs, same pattern as the snake
+#  and the 3D wall.
+#
+#  Files:
+#    profile/stats.svg                      ← owner stats card
+#    profile/top-langs.svg                  ← owner top languages
+#    profile/top-langs-phantomthreads.svg   ← the other shadow
+#
+#  Cadence: daily + on pushes to main + manual dispatch.
+#  First run: Actions tab → "stats cards" → Run workflow.
+# ─────────────────────────────────────────────────────────────────
+
+name: "stats cards"
+
+on:
+  schedule:
+    - cron: "0 19 * * *" # 19:00 UTC, after the 3D wall
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: render GitHub stats card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&count_private=true&bg_color=0D1117&title_color=2F789F&icon_color=1D5180&text_color=C9D1D9&border_color=1D5180&ring_color=2F789F
+          path: profile/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: render top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&langs_count=8&bg_color=0D1117&title_color=2F789F&text_color=C9D1D9&border_color=1D5180
+          path: profile/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # the shadow card is pinned to the other account on purpose;
+      # flip it together with the README when swapping primary
+      # identity (SETUP.md §5)
+      - name: render PhantomThreads top languages card
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=PhantomThreads&layout=compact&langs_count=8&bg_color=0D1117&title_color=2F789F&text_color=C9D1D9&border_color=1D5180
+          path: profile/top-langs-phantomthreads.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add profile/
+          if git commit -m "generated"; then
+            git push
+          fi
