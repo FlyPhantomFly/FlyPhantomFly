@@ -3,7 +3,7 @@
 
      the whole page is one committed svg. github strips scripts from
      readmes, so the motion is smil inside the image: the phantom
-     hovers, the eyes blink, the scanline sweeps, the cursor blinks.
+     hovers, the eyes blink, the matrix sweeps, the cursor blinks.
 
      profile/phantom.txt is the half-block trace of the avatar photo.
      scripts/render_profile.py rebuilds the svg from live graphql data

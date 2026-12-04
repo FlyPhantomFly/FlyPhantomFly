@@ -76,6 +76,17 @@ jobs:
           git config user.name github-actions
           git config user.email github-actions@github.com
           git add profile/
-          if git commit -m "generated"; then
-            git push
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
           fi
+          git commit -m "generated"
+          # the snake and 3d-contrib jobs also push to main; retry on the race
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main
+            if git push; then
+              exit 0
+            fi
+            sleep $((i * 5))
+          done
+          exit 1

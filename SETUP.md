@@ -59,7 +59,7 @@ GH_TOKEN=$(gh auth token) python3 scripts/render_profile.py
 ```
 
 That prints the live numbers and rewrites `profile/profile.svg`. Open
-`preview.html` to watch the hover, blink, scanline and cursor animations.
+`preview.html` to watch the hover, blink, matrix sweep and cursor animations.
 
 The workflow does the same thing every night at 19:00 UTC:
 
