@@ -1,198 +1,31 @@
-<!-- ═══════════════════════════════════════════════════════════════════
+<!-- ───────────────────────────────────────────────────────────────────
      FlyPhantomFly, github profile readme
 
-     github strips js and css from readmes, so the moving parts here
-     are server rendered svg plus three github actions:
+     the whole page is one committed svg. github strips scripts from
+     readmes, so the motion is smil inside the image: the phantom
+     hovers, the eyes blink, the scanline sweeps, the cursor blinks.
 
-       - capsule-render: flat twilight banner + $ exit footer
-         (no animation, colors sampled from the profile photo)
-       - readme-typing-svg: the typing loop
-       - streak-stats: the animated ring
-       - stats cards: .github/workflows/stats-cards.yml, committed
-         to profile/ (the public vercel stats instance is paused,
-         so the cards are rendered at build time instead)
-       - contribution snake: .github/workflows/snake.yml, pushed to
-         the output branch
-       - 3d wall: .github/workflows/profile-3d.yml, committed to
-         profile-3d-contrib/
+     profile/phantom.txt is the half-block trace of the avatar photo.
+     scripts/render_profile.py rebuilds the svg from live graphql data
+     (contributions, repos, languages), and
+     .github/workflows/stats-cards.yml commits it nightly.
 
-     the stats cards, the snake and the wall show up after the
-     first workflow run.
-     palette, sampled from the avatar photo:
-       #1D5180 steel mist, #2F789F highlight, banner #081831 to #12345F
-     ═══════════════════════════════════════════════════════════════════ -->
-
-<div align="center">
-
-<a href="https://github.com/FlyPhantomFly">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:081831,100:12345F&height=150&section=header&text=FlyPhantomFly&fontSize=48&fontColor=E6EDF3&fontAlignY=50" width="100%" alt="FlyPhantomFly" />
-</a>
-
-<br/>
-
-<a href="https://git.io/typing-svg">
-  <img src="https://readme-typing-svg.demolab.com/?lines=i+break+phones+on+purpose;parrot+os%3A+oneplus%3A+opencode;asking+llms+questions+they%27d+rather+not+answer;but+in+the+end+they+answer+anyway;reverse+engineering%3A+everything+confesses&font=JetBrains+Mono&size=24&color=2F789F&center=true&vCenter=true&width=700&height=50&duration=5000&pause=1000" alt="Typing SVG" />
-</a>
-
-<br/>
-<br/>
-
-<a href="https://github.com/FlyPhantomFly?tab=followers"><img src="https://img.shields.io/github/followers/FlyPhantomFly?label=Followers&style=flat-square&color=1D5180&labelColor=0D1117" alt="Followers" /></a>
-<a href="https://github.com/PhantomThreads"><img src="https://img.shields.io/badge/My%20other%20shadow-PhantomThreads-1D5180?style=for-the-badge&logo=github&logoColor=white&labelColor=0D1117" alt="PhantomThreads" /></a>
-<img src="https://komarev.com/ghpvc/?username=FlyPhantomFly&color=1D5180&style=flat-square&label=VISITORS" alt="Visitors" />
-<a href="https://parrotsec.org"><img src="https://img.shields.io/badge/OS-Parrot%20Security-1D5180?style=for-the-badge&logo=parrotsecurity&logoColor=white&labelColor=0D1117" alt="Parrot Security OS" /></a>
-
-</div>
-
-<br/>
-
-## `$ whoami`
-
-```bash
-phantom@parrot:~$ whoami
-FlyPhantomFly. PhantomThreads is the one you don't see.
-
-phantom@parrot:~$ cat ~/profile.md
-i break android phones, mostly on purpose.
-apk-xray with llm automates apk protection destruction.
-some days i fine tune small llms and ask them questions they'd rather not answer...but they do anyway. ;)
-the rest of the time something gets disassembled. carefully. mostly legally.
-
-phantom@parrot:~$ ps aux | grep -i passion
-USER              COMMAND
-android           roms --kernels --kernelsu --dexfile-surgery --smali
-parrot-linux      kde-desktop --pentest-toolbox
-llm-research      ablation --evals --local-inference --token-burning
-reverse-eng       apk --elf --firmware --everything-is-reversible
-
-phantom@parrot:~$ history | tail -4
-  101  adb shell su -c "curiosity > warranty"
-  102  parrot-upgrade && echo "still flying"
-  103  python ablation.py --model small --tokens too-many =]
-  104  ida --fan
-
-phantom@parrot:~$ logout
-Connection to github closed by phantom. [process exited 0]
-```
-
-<br/>
-
----
-
-## android
-
-> my phone does what i tell it to. most days...
-
-- custom roms and kernels, flashed irresponsibly
-- KernelSU + Neozygisk + Vector.
-- frida, renef, objection and smali surgery
-- my phone often hates me
-
-<p align="center">
-  <img src="https://img.shields.io/badge/KernelSU-root-1D5180?style=for-the-badge&logo=kernelsu&logoColor=white&labelColor=0D1117" alt="KernelSU" />
-  <img src="https://img.shields.io/badge/Neozygisk-zygisk-1D5180?style=for-the-badge&labelColor=0D1117" alt="Neozygisk" />
-  <img src="https://img.shields.io/badge/Termux-pocket%20linux-1D5180?style=for-the-badge&logo=termux&logoColor=white&labelColor=0D1117" alt="Termux" />
-</p>
-
----
-
-## reverse engineering
-
-> APKs, ELFs, firmware. sooner or later everything confesses.
-
-- jadx, ida, frida and renef for apks.
-- radare2, ida assist, unicorn, rax and edbg for binaries, plus packers that fight back
-- binwalk, dissect and volatility for firmware and memory forensics
-- wireshark, mitm and burp for traffic
-
----
-
-## the parrot setup
-
-- parrot security installed on metal
-- somewhere there's a script that rebuilds all of this from a bare ISO, if only I could find it
-
-<p align="center">
-  <a href="https://parrotsec.org"><img src="https://img.shields.io/badge/Parrot%20Security%20OS-daily%20driver-1D5180?style=for-the-badge&logo=parrotsecurity&logoColor=white&labelColor=0D1117" alt="Parrot Security OS" /></a>
-  <img src="https://img.shields.io/badge/Debian-the%20base-1D5180?style=for-the-badge&logo=debian&logoColor=white&labelColor=0D1117" alt="Debian" />
-</p>
-
----
-
-## llm research
-
-- fine tuning small models on hardware that has no business running them
-- evals over vibes. what the model does, not what the model claims
-- ablation speaks louder ;)
-- prompt injection, jailbreak taxonomy, and defenses that actually hold
-
----
-
-## the numbers
+     palette, sampled from the avatar:
+       #081831 night, #1D5180 steel, #2F789F signal, #FF8CE0 eyes
+     ─────────────────────────────────────────────────────────────────── -->
 
 <div align="center">
   <a href="https://github.com/FlyPhantomFly">
-    <img height="165" src="./profile/stats.svg" alt="FlyPhantomFly's GitHub stats" />
-  </a>
-  <a href="https://github.com/FlyPhantomFly?tab=repositories">
-    <img height="165" src="./profile/top-langs.svg" alt="Top languages" />
+    <img src="./profile/profile.svg" width="100%" alt="a winged android phantom traced from the profile photo, drawn in ascii, pink eyes glowing, over an icy mountain" />
   </a>
 </div>
 
-<div align="center">
-  <a href="https://git.io/streak-stats">
-    <img width="500" src="https://streak-stats.demolab.com/?user=FlyPhantomFly&background=0D1117&border=1D5180&stroke=161B22&ring=2F789F&fire=1D5180&currStreakNum=2F789F&currStreakLabel=C9D1D9&sideNums=C9D1D9&sideLabels=C9D1D9&dates=8B949E" alt="GitHub streak" />
-  </a>
-</div>
-
-<details>
-<summary><b>PhantomThreads, the other shadow</b></summary>
-<br/>
-<div align="center">
-  <a href="https://git.io/streak-stats">
-    <img width="500" src="https://streak-stats.demolab.com/?user=PhantomThreads&background=0D1117&border=1D5180&stroke=161B22&ring=2F789F&fire=1D5180&currStreakNum=2F789F&currStreakLabel=C9D1D9&sideNums=C9D1D9&sideLabels=C9D1D9&dates=8B949E" alt="PhantomThreads streak" />
-  </a>
-</div>
-
-<div align="center">
-  <a href="https://github.com/PhantomThreads?tab=repositories">
-    <img height="130" src="./profile/top-langs-phantomthreads.svg" alt="PhantomThreads top languages" />
-  </a>
-</div>
-
-<p align="center">
-  <sub>the shadow is young. these cards fill in as it moves</sub>
-</p>
-</details>
-
-<br/>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=FlyPhantomFly&bg_color=0D1117&color=8B949E&line=1D5180&point=2F789F&area=true&area_color=1D5180&title_color=2F789F&hide_border=true&custom_title=Contribution%20Activity" width="100%" alt="Contribution activity graph" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="85%" alt="3D contribution calendar" />
-</div>
-
-<br/>
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/FlyPhantomFly/FlyPhantomFly/output/github-contribution-grid-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/FlyPhantomFly/FlyPhantomFly/output/github-contribution-grid-snake.svg" />
-    <img src="https://raw.githubusercontent.com/FlyPhantomFly/FlyPhantomFly/output/github-contribution-grid-snake.svg" width="100%" alt="A snake eating the contribution graph" />
-  </picture>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:081831,100:12345F&height=90&section=footer&text=%24%20exit&fontSize=40&fontColor=E6EDF3&fontAlignY=50" width="100%" alt="$ exit" />
-</div>
-
-<div align="center">
-  <sub>built on parrot security os, animated nightly by github actions. just svg and cron</sub>
-</div>
+<p align="center"><sub>
+repos →
+<a href="https://github.com/FlyPhantomFly/android-re-mcp">android-re-mcp</a> ·
+<a href="https://github.com/FlyPhantomFly/jadx-emu">jadx-emu</a> ·
+<a href="https://github.com/FlyPhantomFly/dexfile-cli">dexfile-cli</a> ·
+<a href="https://github.com/FlyPhantomFly/android-unidbg-mcp">android-unidbg-mcp</a> ·
+<a href="https://github.com/FlyPhantomFly/android-edbg-mcp">android-edbg-mcp</a> ·
+<a href="https://github.com/FlyPhantomFly/android-renef-mcp">android-renef-mcp</a>
+</sub></p>

@@ -1,29 +1,26 @@
 # ─────────────────────────────────────────────────────────────────
-#  Stats cards — GitHub stats + top languages, rendered at build
-#  time by stats-organization/github-readme-stats-action and
-#  committed to ./profile/ on this branch.
+#  Profile render — one svg, rebuilt from live github data.
 #
-#  Why not the live API? The public github-readme-stats.vercel.app
-#  instance is paused (DEPLOYMENT_PAUSED — the project lost its
-#  Vercel sponsorship in 2024 and the maintainer says to expect
-#  downtime). Build-time rendering has no live endpoint to fail:
-#  the README embeds the committed SVGs, same pattern as the snake
-#  and the 3D wall.
+#  profile/profile.svg is the whole profile page: the ascii phantom,
+#  the current work, the contribution matrix and the language bars.
+#  scripts/render_profile.py queries the graphql api for the numbers
+#  and writes the svg; this workflow commits it.
 #
-#  Files:
-#    profile/stats.svg                      ← owner stats card
-#    profile/top-langs.svg                  ← owner top languages
-#    profile/top-langs-phantomthreads.svg   ← the other shadow
+#  The github-readme-stats cards are still rendered below as a
+#  fallback / for the PhantomThreads shadow, but the README no longer
+#  embeds them. They are allowed to fail without blocking the profile
+#  render. The public vercel instance is paused, so they are built
+#  here instead of fetched at view time.
 #
 #  Cadence: daily + on pushes to main + manual dispatch.
-#  First run: Actions tab → "stats cards" → Run workflow.
+#  First run: Actions tab → "profile render" → Run workflow.
 # ─────────────────────────────────────────────────────────────────
 
-name: "stats cards"
+name: "profile render"
 
 on:
   schedule:
-    - cron: "0 19 * * *" # 19:00 UTC, after the 3D wall
+    - cron: "0 19 * * *" # 19:00 UTC
   workflow_dispatch:
   push:
     branches: [main]
@@ -39,7 +36,14 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: render profile dashboard
+        run: python3 scripts/render_profile.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+
       - name: render GitHub stats card
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
@@ -48,6 +52,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: render top languages card
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
@@ -56,9 +61,9 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       # the shadow card is pinned to the other account on purpose;
-      # flip it together with the README when swapping primary
-      # identity (SETUP.md §5)
+      # flip it if the primary identity ever changes
       - name: render PhantomThreads top languages card
+        continue-on-error: true
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: top-langs
