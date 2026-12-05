@@ -629,6 +629,7 @@
 <rect x="748.0" y="1114.0" width="9.0" height="9.0" rx="1.5" fill="#6FA8C9"/>
 <rect x="748.0" y="1126.0" width="9.0" height="9.0" rx="1.5" fill="#1D5180"/>
 <rect x="748.0" y="1138.0" width="9.0" height="9.0" rx="1.5" fill="#12395A"/>
+<rect x="748.0" y="1150.0" width="9.0" height="9.0" rx="1.5" fill="#0C1E33"/>
 <text x="108" y="1098.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">mon</text>
 <text x="108" y="1122.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">wed</text>
 <text x="108" y="1146.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">fri</text>
@@ -646,8 +647,8 @@
 <text x="760" y="1250" fill="#8B949E" font-size="8" text-anchor="end">34.9%</text>
 <text x="40" y="1269" fill="#C9D1D9" font-size="9">python</text>
 <rect x="130" y="1262" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1262" width="575.9" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="575.9" dur="1.1s" begin="0.18s" fill="freeze"/></rect>
-<text x="760" y="1269" fill="#8B949E" font-size="8" text-anchor="end">34.6%</text>
+<rect x="130" y="1262" width="577.2" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="577.2" dur="1.1s" begin="0.18s" fill="freeze"/></rect>
+<text x="760" y="1269" fill="#8B949E" font-size="8" text-anchor="end">34.7%</text>
 <text x="40" y="1288" fill="#C9D1D9" font-size="9">java</text>
 <rect x="130" y="1281" width="580" height="6" fill="#0C1E33"/>
 <rect x="130" y="1281" width="166.3" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="166.3" dur="1.1s" begin="0.26s" fill="freeze"/></rect>
