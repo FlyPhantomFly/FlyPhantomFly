@@ -4,8 +4,8 @@
      the dashboard is one committed svg. github strips scripts from
      readmes, so the motion is smil inside the image: the phantom
      hovers, the eyes blink, lightning crosses the frame, the matrix
-     sweeps, the cursor blinks. every 13 seconds a strike flashes the
-     phantom white and PhantomThreads rides through it.
+     sweeps, the cursor blinks. every 4 seconds a strike flashes the
+     phantom white from a different spot and PhantomThreads rides it.
 
      profile/phantom.txt is the half-block trace of the avatar photo,
      rebuilt by scripts/trace_art.py with rembg + sam.

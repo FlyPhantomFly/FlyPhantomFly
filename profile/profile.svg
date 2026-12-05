@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="1450" viewBox="0 0 880 1450" font-family="DejaVu Sans Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img">
 <title>FlyPhantomFly</title><desc>a winged android phantom drawn in ascii, purple eyes glowing, over an icy mountain. i break android phones, mostly on purpose.</desc>
-<style>@media (prefers-reduced-motion: reduce){#strike-sky,#strike-far,#strike-white,#strike-word{display:none}}</style>
+<style>@media (prefers-reduced-motion: reduce){.strike{display:none}}</style>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#081831"/><stop offset=".55" stop-color="#0A1526"/><stop offset="1" stop-color="#070F1B"/>
@@ -105,30 +105,117 @@
 <circle cx="814" cy="468" r="1.5" fill="#BFE6FA"><animate attributeName="opacity" values=".12;.75;.12" dur="4.6s" begin="0.4s" repeatCount="indefinite"/></circle>
 <circle cx="150" cy="548" r="1.1" fill="#BFE6FA"><animate attributeName="opacity" values=".12;.75;.12" dur="6.8s" begin="2.4s" repeatCount="indefinite"/></circle>
 <circle cx="734" cy="552" r="1.2" fill="#BFE6FA"><animate attributeName="opacity" values=".12;.75;.12" dur="5.9s" begin="1.1s" repeatCount="indefinite"/></circle>
-<text x="40" y="26" fill="#8B949E" font-size="9.5" letter-spacing="2">FlyPhantomFly</text>
-<text x="840" y="26" fill="#8B949E" font-size="8.5" text-anchor="end" letter-spacing="1.2">PARROT OS 7.4  /  CPH2487  /  ANDROID 16</text>
-<line x1="40" y1="38" x2="840" y2="38" stroke="#1D5180" opacity="0.55"/>
-<g id="strike-sky" opacity="0">
-<animate attributeName="opacity" values="0;0;1;.12;.8;0;1;.28;0;0" keyTimes="0;.30;.306;.311;.316;.321;.327;.339;.38;1" dur="13s" repeatCount="indefinite"/>
+<g class="strike" opacity="0">
+<animate attributeName="opacity" values="0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0" keyTimes="0;0.06714;0.07143;0.07786;0.08929;0.21;0.21429;0.22071;0.23214;0.35286;0.35714;0.36357;0.375;0.49571;0.5;0.50643;0.51786;0.63857;0.64286;0.64929;0.66071;0.78143;0.78571;0.79214;0.80357;0.92429;0.92857;0.935;0.94643;1" dur="28s" repeatCount="indefinite"/>
 <rect width="880" height="620" fill="url(#flash)"/>
+</g>
+<g class="strike" id="strike-bolt-0" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.05536;0.06143;0.06429;0.06714;0.07143;0.07786;0.09286;1" dur="28s" repeatCount="indefinite"/>
 <g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
-<path d="M 470 -10 L 448 54 L 482 92 L 452 128 L 470 168 L 438 214 L 462 258 L 430 306 L 450 352 L 418 402 L 440 452 L 408 506 L 428 560 L 402 620" stroke-width="6.0" opacity="0.55"/>
-<path d="M 452 128 L 392 158 L 410 196 L 352 232 L 366 276" stroke-width="3.0" opacity="0.38"/>
-<path d="M 470 168 L 540 142 L 522 106 L 596 74" stroke-width="2.6" opacity="0.32"/>
-<path d="M 418 402 L 340 436 L 356 480 L 300 512" stroke-width="2.4" opacity="0.3"/>
+<path d="M 470 -10 L 448 54 L 482 92 L 452 128 L 470 168 L 438 214 L 462 258 L 430 306 L 450 352 L 418 402 L 440 452 L 408 506 L 428 560 L 402 620" stroke-width="6" opacity=".5"/>
+<path d="M 452 128 L 392 158 L 410 196 L 352 232 L 366 276" stroke-width="2.6" opacity=".32"/>
+<path d="M 470 168 L 540 142 L 522 106 L 596 74" stroke-width="2.6" opacity=".32"/>
+<path d="M 418 402 L 340 436 L 356 480 L 300 512" stroke-width="2.6" opacity=".32"/>
 </g>
 <g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
 <path d="M 470 -10 L 448 54 L 482 92 L 452 128 L 470 168 L 438 214 L 462 258 L 430 306 L 450 352 L 418 402 L 440 452 L 408 506 L 428 560 L 402 620" stroke-width="1.8"/>
-<path d="M 452 128 L 392 158 L 410 196 L 352 232 L 366 276" stroke-width="1.1" opacity="0.68"/>
-<path d="M 470 168 L 540 142 L 522 106 L 596 74" stroke-width="1.1" opacity="0.62"/>
-<path d="M 418 402 L 340 436 L 356 480 L 300 512" stroke-width="1.1" opacity="0.60"/>
+<path d="M 452 128 L 392 158 L 410 196 L 352 232 L 366 276" stroke-width="1" opacity=".8"/>
+<path d="M 470 168 L 540 142 L 522 106 L 596 74" stroke-width="1" opacity=".8"/>
+<path d="M 418 402 L 340 436 L 356 480 L 300 512" stroke-width="1" opacity=".8"/>
 </g></g>
-<g id="strike-far" opacity="0">
-<animate attributeName="opacity" values="0;0;.55;.05;.4;0;.55;.12;0;0" keyTimes="0;.60;.606;.611;.616;.621;.627;.639;.68;1" dur="23s" repeatCount="indefinite"/>
+<g class="strike" id="strike-bolt-1" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.19821;0.20429;0.20714;0.21;0.21429;0.22071;0.23571;1" dur="28s" repeatCount="indefinite"/>
+<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
+<path d="M 108 -10 L 140 58 L 104 98 L 146 148 L 112 198 L 154 250 L 120 302 L 162 364 L 128 426 L 170 488 L 136 552" stroke-width="6" opacity=".5"/>
+<path d="M 140 58 L 198 86 L 180 120 L 232 146" stroke-width="2.6" opacity=".32"/>
+<path d="M 112 198 L 58 228 L 74 262 L 24 288" stroke-width="2.6" opacity=".32"/>
+<path d="M 128 426 L 188 452 L 172 486 L 224 508" stroke-width="2.6" opacity=".32"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 108 -10 L 140 58 L 104 98 L 146 148 L 112 198 L 154 250 L 120 302 L 162 364 L 128 426 L 170 488 L 136 552" stroke-width="1.8"/>
+<path d="M 140 58 L 198 86 L 180 120 L 232 146" stroke-width="1" opacity=".8"/>
+<path d="M 112 198 L 58 228 L 74 262 L 24 288" stroke-width="1" opacity=".8"/>
+<path d="M 128 426 L 188 452 L 172 486 L 224 508" stroke-width="1" opacity=".8"/>
+</g></g>
+<g class="strike" id="strike-bolt-2" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.34107;0.34714;0.35;0.35286;0.35714;0.36357;0.37857;1" dur="28s" repeatCount="indefinite"/>
+<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
+<path d="M 552 -10 L 584 62 L 548 104 L 586 156 L 554 208 L 590 260 L 558 314 L 594 372 L 562 430 L 598 492 L 566 554" stroke-width="6" opacity=".5"/>
+<path d="M 584 62 L 642 90 L 626 124 L 678 150" stroke-width="2.6" opacity=".32"/>
+<path d="M 554 208 L 498 238 L 514 272 L 462 298" stroke-width="2.6" opacity=".32"/>
+<path d="M 562 430 L 620 458 L 604 492 L 656 514" stroke-width="2.6" opacity=".32"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 552 -10 L 584 62 L 548 104 L 586 156 L 554 208 L 590 260 L 558 314 L 594 372 L 562 430 L 598 492 L 566 554" stroke-width="1.8"/>
+<path d="M 584 62 L 642 90 L 626 124 L 678 150" stroke-width="1" opacity=".8"/>
+<path d="M 554 208 L 498 238 L 514 272 L 462 298" stroke-width="1" opacity=".8"/>
+<path d="M 562 430 L 620 458 L 604 492 L 656 514" stroke-width="1" opacity=".8"/>
+</g></g>
+<g class="strike" id="strike-bolt-3" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.48393;0.49;0.49286;0.49571;0.5;0.50643;0.52143;1" dur="28s" repeatCount="indefinite"/>
+<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
+<path d="M 248 -10 L 216 60 L 252 102 L 210 154 L 238 206 L 196 260 L 222 312 L 180 374 L 206 432 L 164 494 L 190 556" stroke-width="6" opacity=".5"/>
+<path d="M 216 60 L 158 92 L 176 126 L 124 156" stroke-width="2.6" opacity=".32"/>
+<path d="M 238 206 L 294 180 L 278 146 L 334 122" stroke-width="2.6" opacity=".32"/>
+<path d="M 206 432 L 148 462 L 164 496 L 112 522" stroke-width="2.6" opacity=".32"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 248 -10 L 216 60 L 252 102 L 210 154 L 238 206 L 196 260 L 222 312 L 180 374 L 206 432 L 164 494 L 190 556" stroke-width="1.8"/>
+<path d="M 216 60 L 158 92 L 176 126 L 124 156" stroke-width="1" opacity=".8"/>
+<path d="M 238 206 L 294 180 L 278 146 L 334 122" stroke-width="1" opacity=".8"/>
+<path d="M 206 432 L 148 462 L 164 496 L 112 522" stroke-width="1" opacity=".8"/>
+</g></g>
+<g class="strike" id="strike-bolt-4" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.62679;0.63286;0.63571;0.63857;0.64286;0.64929;0.66429;1" dur="28s" repeatCount="indefinite"/>
+<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
+<path d="M 788 -10 L 756 60 L 792 102 L 750 154 L 778 206 L 736 258 L 764 312 L 722 374 L 748 436 L 706 498 L 732 560" stroke-width="6" opacity=".5"/>
+<path d="M 756 60 L 814 88 L 798 122 L 850 148" stroke-width="2.6" opacity=".32"/>
+<path d="M 778 206 L 834 180 L 818 146 L 874 122" stroke-width="2.6" opacity=".32"/>
+<path d="M 748 436 L 806 464 L 790 498 L 846 524" stroke-width="2.6" opacity=".32"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 788 -10 L 756 60 L 792 102 L 750 154 L 778 206 L 736 258 L 764 312 L 722 374 L 748 436 L 706 498 L 732 560" stroke-width="1.8"/>
+<path d="M 756 60 L 814 88 L 798 122 L 850 148" stroke-width="1" opacity=".8"/>
+<path d="M 778 206 L 834 180 L 818 146 L 874 122" stroke-width="1" opacity=".8"/>
+<path d="M 748 436 L 806 464 L 790 498 L 846 524" stroke-width="1" opacity=".8"/>
+</g></g>
+<g class="strike" id="strike-bolt-5" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.76964;0.77571;0.77857;0.78143;0.78571;0.79214;0.80714;1" dur="28s" repeatCount="indefinite"/>
+<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
+<path d="M 344 -10 L 376 62 L 340 104 L 378 156 L 346 208 L 382 260 L 350 314 L 386 372 L 354 430 L 390 492 L 358 554" stroke-width="6" opacity=".5"/>
+<path d="M 376 62 L 434 90 L 418 124 L 470 150" stroke-width="2.6" opacity=".32"/>
+<path d="M 346 208 L 290 238 L 306 272 L 254 298" stroke-width="2.6" opacity=".32"/>
+<path d="M 354 430 L 412 458 L 396 492 L 448 514" stroke-width="2.6" opacity=".32"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 344 -10 L 376 62 L 340 104 L 378 156 L 346 208 L 382 260 L 350 314 L 386 372 L 354 430 L 390 492 L 358 554" stroke-width="1.8"/>
+<path d="M 376 62 L 434 90 L 418 124 L 470 150" stroke-width="1" opacity=".8"/>
+<path d="M 346 208 L 290 238 L 306 272 L 254 298" stroke-width="1" opacity=".8"/>
+<path d="M 354 430 L 412 458 L 396 492 L 448 514" stroke-width="1" opacity=".8"/>
+</g></g>
+<g class="strike" id="strike-bolt-6" opacity="0">
+<animate attributeName="opacity" values="0;0;0.85;0.1;0.9;1;0.3;0;0" keyTimes="0;0.9125;0.91857;0.92143;0.92429;0.92857;0.935;0.95;1" dur="28s" repeatCount="indefinite"/>
+<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
+<path d="M 664 -10 L 632 58 L 668 100 L 626 152 L 654 204 L 612 258 L 638 310 L 596 372 L 622 430 L 580 492 L 606 554" stroke-width="6" opacity=".5"/>
+<path d="M 632 58 L 574 90 L 590 124 L 538 154" stroke-width="2.6" opacity=".32"/>
+<path d="M 654 204 L 710 178 L 694 144 L 750 120" stroke-width="2.6" opacity=".32"/>
+<path d="M 622 430 L 564 460 L 580 494 L 528 520" stroke-width="2.6" opacity=".32"/>
+</g>
+<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">
+<path d="M 664 -10 L 632 58 L 668 100 L 626 152 L 654 204 L 612 258 L 638 310 L 596 372 L 622 430 L 580 492 L 606 554" stroke-width="1.8"/>
+<path d="M 632 58 L 574 90 L 590 124 L 538 154" stroke-width="1" opacity=".8"/>
+<path d="M 654 204 L 710 178 L 694 144 L 750 120" stroke-width="1" opacity=".8"/>
+<path d="M 622 430 L 564 460 L 580 494 L 528 520" stroke-width="1" opacity=".8"/>
+</g></g>
+<g class="strike" id="strike-far" opacity="0">
+<animate attributeName="opacity" values="0;0;0.6;0.5;0.1;0;0" keyTimes="0;0.31443;0.33505;0.35052;0.37113;0.40722;1" dur="9.7s" repeatCount="indefinite"/>
 <g fill="none" stroke="#BFE6FA" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">
-<path d="M 762 18 L 740 68 L 772 106 L 744 148 L 760 192 L 732 238 L 750 284" stroke-width="3.2" opacity="0.5"/>
-<path d="M 740 68 L 686 96 L 700 130 L 652 156" stroke-width="1.8" opacity="0.32"/>
+<path d="M 826 -10 L 794 52 L 830 94 L 788 140 L 816 188 L 774 236 L 802 286 L 760 336" stroke-width="3.2" opacity="0.5"/>
+<path d="M 794 52 L 852 80 L 836 112 L 878 136" stroke-width="1.8" opacity="0.32"/>
 </g></g>
+<text x="40" y="26" fill="#8B949E" font-size="9.5" letter-spacing="2">FlyPhantomFly</text>
+<text x="840" y="26" fill="#8B949E" font-size="8.5" text-anchor="end" letter-spacing="1.2">PARROT OS 7.4  /  CPH2487  /  ANDROID 16</text>
+<line x1="40" y1="38" x2="840" y2="38" stroke="#1D5180" opacity="0.55"/>
 <g>
 <animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="6.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
 <g>
@@ -272,8 +359,8 @@
 <text x="0" y="523.2" xml:space="preserve" font-size="7.0">                                                            ▀▀▀██████▀▀</text>
 <text x="0" y="531.3" xml:space="preserve" font-size="7.0">                                                              ▀▀▀▀▀▀▀▀</text>
 </g></g>
-<g id="strike-white" opacity="0">
-<animate attributeName="opacity" values="0;0;0;0;0;0;.92;0;0;0" keyTimes="0;.30;.306;.311;.316;.321;.327;.339;.38;1" dur="13s" repeatCount="indefinite"/>
+<g class="strike" id="strike-white" opacity="0">
+<animate attributeName="opacity" values="0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0" keyTimes="0;0.06714;0.07143;0.07786;0.08929;0.21;0.21429;0.22071;0.23214;0.35286;0.35714;0.36357;0.375;0.49571;0.5;0.50643;0.51786;0.63857;0.64286;0.64929;0.66071;0.78143;0.78571;0.79214;0.80357;0.92429;0.92857;0.935;0.94643;1" dur="28s" repeatCount="indefinite"/>
 <g fill="#E9D5FF" opacity=".7" filter="url(#soft)">
 <text x="0" y="16.1" xml:space="preserve" font-size="7.0">                                                                                                     ░░░      </text>
 <text x="0" y="24.1" xml:space="preserve" font-size="7.0">                                                                                                    ░░░░░░     </text>
@@ -416,8 +503,8 @@
 <circle cx="467.0" cy="166.4" r="4.6" fill="#FBF0FF"/>
 </g>
 <ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>
-<g id="strike-word" opacity="0">
-<animate attributeName="opacity" values="0;0;0;0;0;0;1;1;.8;0;0" keyTimes="0;.30;.306;.311;.316;.321;.327;.355;.385;.43;1" dur="13s" repeatCount="indefinite"/>
+<g class="strike" id="strike-word" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.06857;0.07143;0.08393;0.10179;0.21143;0.21429;0.22679;0.24464;0.35429;0.35714;0.36964;0.3875;0.49714;0.5;0.5125;0.53036;0.64;0.64286;0.65536;0.67321;0.78286;0.78571;0.79821;0.81607;0.92571;0.92857;0.94107;0.95893;1" dur="28s" repeatCount="indefinite"/>
 <g transform="rotate(-4 440 286)">
 <text x="440" y="286" text-anchor="middle" font-size="28" font-weight="bold" letter-spacing="4" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
 <text x="440" y="286" text-anchor="middle" font-size="28" font-weight="bold" letter-spacing="4" fill="#FFFFFF" stroke="#081831" stroke-width="3" paint-order="stroke">PhantomThreads</text>

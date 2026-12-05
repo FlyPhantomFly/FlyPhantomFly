@@ -259,33 +259,114 @@ def main() -> None:
             return "#2F789F"
         return "#6FA8C9"
 
-    MAIN_DUR = 13
-    MAIN_KEYS = "0;.30;.306;.311;.316;.321;.327;.339;.38;1"
-    WORD_KEYS = "0;.30;.306;.311;.316;.321;.327;.355;.385;.43;1"
-    FAR_DUR = 23
-    FAR_KEYS = "0;.60;.606;.611;.616;.621;.627;.639;.68;1"
+    CYCLE = 28
+    STRIKE_TIMES = [2, 6, 10, 14, 18, 22, 26]
+    FAR_DUR = 9.7
+    FAR_SLOT = 3.4
 
-    def flicker(values, dur=MAIN_DUR, keys=MAIN_KEYS):
+    def pulse(times, shape, cycle=CYCLE):
+        """Build values/keyTimes for a repeating series of short pulses."""
+        keys = [0.0]
+        vals = [0.0]
+        for t in times:
+            for dt, v in shape:
+                k = (t + dt) / cycle
+                if k <= 0 or k >= 1 or k <= keys[-1]:
+                    continue
+                keys.append(k)
+                vals.append(v)
+        if keys[-1] < 1:
+            keys.append(1.0)
+            vals.append(0.0)
+
+        def fmt(a):
+            return ";".join(f"{x:.5f}".rstrip("0").rstrip(".") for x in a)
+
+        return fmt(vals), fmt(keys)
+
+    def flicker(values, keys, dur=CYCLE):
         return (
             f'<animate attributeName="opacity" values="{values}" '
             f'keyTimes="{keys}" dur="{dur}s" repeatCount="indefinite"/>'
         )
 
-    bolts = [
+    BOLT_PULSE = [(-.45, 0), (-.28, .85), (-.20, .1), (-.12, .9), (0, 1), (.18, .3), (.6, 0)]
+    FLASH_PULSE = [(-.12, 0), (0, 1), (.18, .22), (.5, 0)]
+    WORD_PULSE = [(-.08, 0), (0, 1), (.35, 1), (.85, 0)]
+    FAR_PULSE = [(-.35, 0), (-.15, .6), (0, .5), (.2, .1), (.55, 0)]
+    flash_vals, flash_keys = pulse(STRIKE_TIMES, FLASH_PULSE)
+    word_vals, word_keys = pulse(STRIKE_TIMES, WORD_PULSE)
+
+    # one bolt per 4s slot, in an order that jumps around the frame
+    strike_bolts = [
         (
             "M 470 -10 L 448 54 L 482 92 L 452 128 L 470 168 L 438 214 "
             "L 462 258 L 430 306 L 450 352 L 418 402 L 440 452 L 408 506 "
             "L 428 560 L 402 620",
-            6.0,
-            .55,
+            [
+                "M 452 128 L 392 158 L 410 196 L 352 232 L 366 276",
+                "M 470 168 L 540 142 L 522 106 L 596 74",
+                "M 418 402 L 340 436 L 356 480 L 300 512",
+            ],
         ),
-        ("M 452 128 L 392 158 L 410 196 L 352 232 L 366 276", 3.0, .38),
-        ("M 470 168 L 540 142 L 522 106 L 596 74", 2.6, .32),
-        ("M 418 402 L 340 436 L 356 480 L 300 512", 2.4, .3),
+        (
+            "M 108 -10 L 140 58 L 104 98 L 146 148 L 112 198 L 154 250 "
+            "L 120 302 L 162 364 L 128 426 L 170 488 L 136 552",
+            [
+                "M 140 58 L 198 86 L 180 120 L 232 146",
+                "M 112 198 L 58 228 L 74 262 L 24 288",
+                "M 128 426 L 188 452 L 172 486 L 224 508",
+            ],
+        ),
+        (
+            "M 552 -10 L 584 62 L 548 104 L 586 156 L 554 208 L 590 260 "
+            "L 558 314 L 594 372 L 562 430 L 598 492 L 566 554",
+            [
+                "M 584 62 L 642 90 L 626 124 L 678 150",
+                "M 554 208 L 498 238 L 514 272 L 462 298",
+                "M 562 430 L 620 458 L 604 492 L 656 514",
+            ],
+        ),
+        (
+            "M 248 -10 L 216 60 L 252 102 L 210 154 L 238 206 L 196 260 "
+            "L 222 312 L 180 374 L 206 432 L 164 494 L 190 556",
+            [
+                "M 216 60 L 158 92 L 176 126 L 124 156",
+                "M 238 206 L 294 180 L 278 146 L 334 122",
+                "M 206 432 L 148 462 L 164 496 L 112 522",
+            ],
+        ),
+        (
+            "M 788 -10 L 756 60 L 792 102 L 750 154 L 778 206 L 736 258 "
+            "L 764 312 L 722 374 L 748 436 L 706 498 L 732 560",
+            [
+                "M 756 60 L 814 88 L 798 122 L 850 148",
+                "M 778 206 L 834 180 L 818 146 L 874 122",
+                "M 748 436 L 806 464 L 790 498 L 846 524",
+            ],
+        ),
+        (
+            "M 344 -10 L 376 62 L 340 104 L 378 156 L 346 208 L 382 260 "
+            "L 350 314 L 386 372 L 354 430 L 390 492 L 358 554",
+            [
+                "M 376 62 L 434 90 L 418 124 L 470 150",
+                "M 346 208 L 290 238 L 306 272 L 254 298",
+                "M 354 430 L 412 458 L 396 492 L 448 514",
+            ],
+        ),
+        (
+            "M 664 -10 L 632 58 L 668 100 L 626 152 L 654 204 L 612 258 "
+            "L 638 310 L 596 372 L 622 430 L 580 492 L 606 554",
+            [
+                "M 632 58 L 574 90 L 590 124 L 538 154",
+                "M 654 204 L 710 178 L 694 144 L 750 120",
+                "M 622 430 L 564 460 L 580 494 L 528 520",
+            ],
+        ),
     ]
     far_bolts = [
-        ("M 762 18 L 740 68 L 772 106 L 744 148 L 760 192 L 732 238 L 750 284", 3.2, .5),
-        ("M 740 68 L 686 96 L 700 130 L 652 156", 1.8, .32),
+        ("M 826 -10 L 794 52 L 830 94 L 788 140 L 816 188 L 774 236 L 802 286 L 760 336", 3.2, .5),
+        ("M 794 52 L 852 80 L 836 112 L 878 136", 1.8, .32),
     ]
 
     add(
@@ -300,7 +381,7 @@ def main() -> None:
     )
     add(
         "<style>@media (prefers-reduced-motion: reduce){"
-        "#strike-sky,#strike-far,#strike-white,#strike-word{display:none}}"
+        ".strike{display:none}}"
         "</style>"
     )
     add(
@@ -365,31 +446,39 @@ def main() -> None:
             "</circle>"
         )
 
-    txt(40, 26, "FlyPhantomFly", "#8B949E", 9.5, ls=2)
-    txt(840, 26, "PARROT OS 7.4  /  CPH2487  /  ANDROID 16", "#8B949E", 8.5, anchor="end", ls=1.2)
-    rule(38, op=.55)
-
-    # the strike happens behind the phantom, so the silhouette stays readable
-    add('<g id="strike-sky" opacity="0">')
-    add(flicker("0;0;1;.12;.8;0;1;.28;0;0"))
+    # the storm sits behind the header, the phantom and the scrim
+    add('<g class="strike" opacity="0">')
+    add(flicker(flash_vals, flash_keys))
     add('<rect width="880" height="620" fill="url(#flash)"/>')
-    add('<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">')
-    for d, w, op in bolts:
-        add(f'<path d="{d}" stroke-width="{w}" opacity="{op}"/>')
     add("</g>")
-    add('<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">')
-    add(f'<path d="{bolts[0][0]}" stroke-width="1.8"/>')
-    for d, _, op in bolts[1:]:
-        add(f'<path d="{d}" stroke-width="1.1" opacity="{op + .3:.2f}"/>')
-    add("</g></g>")
 
-    # a distant one on its own clock, so the rhythm is not mechanical
-    add('<g id="strike-far" opacity="0">')
-    add(flicker("0;0;.55;.05;.4;0;.55;.12;0;0", FAR_DUR, FAR_KEYS))
+    for i, (main, branches) in enumerate(strike_bolts):
+        vals, keys = pulse([STRIKE_TIMES[i]], BOLT_PULSE)
+        add(f'<g class="strike" id="strike-bolt-{i}" opacity="0">')
+        add(flicker(vals, keys))
+        add('<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">')
+        add(f'<path d="{main}" stroke-width="6" opacity=".5"/>')
+        for d in branches:
+            add(f'<path d="{d}" stroke-width="2.6" opacity=".32"/>')
+        add("</g>")
+        add('<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">')
+        add(f'<path d="{main}" stroke-width="1.8"/>')
+        for d in branches:
+            add(f'<path d="{d}" stroke-width="1" opacity=".8"/>')
+        add("</g></g>")
+
+    # a distant flicker on its own clock, so the rhythm stays uneven
+    far_vals, far_keys = pulse([FAR_SLOT], FAR_PULSE, FAR_DUR)
+    add('<g class="strike" id="strike-far" opacity="0">')
+    add(flicker(far_vals, far_keys, FAR_DUR))
     add('<g fill="none" stroke="#BFE6FA" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">')
     for d, w, op in far_bolts:
         add(f'<path d="{d}" stroke-width="{w}" opacity="{op}"/>')
     add("</g></g>")
+
+    txt(40, 26, "FlyPhantomFly", "#8B949E", 9.5, ls=2)
+    txt(840, 26, "PARROT OS 7.4  /  CPH2487  /  ANDROID 16", "#8B949E", 8.5, anchor="end", ls=1.2)
+    rule(38, op=.55)
 
     add("<g>")
     add('<animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="6.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>')
@@ -422,8 +511,8 @@ def main() -> None:
     add("</g></g>")
 
     # the same trace, lit solid white for a frame or two, on the timer
-    add('<g id="strike-white" opacity="0">')
-    add(flicker("0;0;0;0;0;0;.92;0;0;0"))
+    add('<g class="strike" id="strike-white" opacity="0">')
+    add(flicker(flash_vals, flash_keys))
     add('<g fill="#E9D5FF" opacity=".7" filter="url(#soft)">')
     for i, line in enumerate(art):
         fill_line = "".join(ch if ch not in edge_chars and ch != " " else " " for ch in line)
@@ -458,8 +547,8 @@ def main() -> None:
     add('<ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>')
 
     # PhantomThreads arrives with the strike, riding the bolt through the frame
-    add('<g id="strike-word" opacity="0">')
-    add(flicker("0;0;0;0;0;0;1;1;.8;0;0", keys=WORD_KEYS))
+    add('<g class="strike" id="strike-word" opacity="0">')
+    add(flicker(word_vals, word_keys))
     add('<g transform="rotate(-4 440 286)">')
     add(
         '<text x="440" y="286" text-anchor="middle" font-size="28" '
