@@ -581,7 +581,7 @@
 <text x="40" y="880" fill="#8B949E" font-size="9" letter-spacing="1.8">THE NUMBERS</text>
 <text x="840" y="880" fill="#8B949E" font-size="8" text-anchor="end" letter-spacing="1.2">LAST 12 MONTHS / UPDATED NIGHTLY</text>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
-<text x="140" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">623</text>
+<text x="140" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">624</text>
 <text x="140" y="974" fill="#8B949E" font-size="8.5" text-anchor="middle" letter-spacing="1.2">CONTRIBUTIONS / 12 MO</text>
 </g>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
@@ -990,7 +990,7 @@
 <rect x="748.0" y="1102.0" width="9.0" height="9.0" rx="1.5" fill="#6FA8C9"/>
 <rect x="748.0" y="1114.0" width="9.0" height="9.0" rx="1.5" fill="#6FA8C9"/>
 <rect x="748.0" y="1126.0" width="9.0" height="9.0" rx="1.5" fill="#1D5180"/>
-<rect x="748.0" y="1138.0" width="9.0" height="9.0" rx="1.5" fill="#1D5180"/>
+<rect x="748.0" y="1138.0" width="9.0" height="9.0" rx="1.5" fill="#2F789F"/>
 <rect x="748.0" y="1150.0" width="9.0" height="9.0" rx="1.5" fill="#0C1E33"/>
 <text x="108" y="1098.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">mon</text>
 <text x="108" y="1122.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">wed</text>
