@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="1450" viewBox="0 0 880 1450" font-family="DejaVu Sans Mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" role="img">
 <title>FlyPhantomFly</title><desc>a winged android phantom drawn in ascii, purple eyes glowing, over an icy mountain. i break android phones, mostly on purpose.</desc>
-<style>@media (prefers-reduced-motion: reduce){.strike{display:none}}</style>
+<style>@media (prefers-reduced-motion: reduce){.strike{display:none}#phantom-jolt{transform:none !important}}</style>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
   <stop offset="0" stop-color="#081831"/><stop offset=".55" stop-color="#0A1526"/><stop offset="1" stop-color="#070F1B"/>
@@ -224,6 +224,8 @@
 <g>
 <animateTransform attributeName="transform" type="scale" values="1 1; 1.012 1.025; 1 1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
 <g transform="translate(-440 -320)">
+<g id="phantom-jolt">
+<animateTransform attributeName="transform" type="translate" values="0 0;0.0 0.0;2.3 0.7;-13.0 -4.0;4.2 1.3;-6.5 -2.0;0.0 0.0;0.0 0.0;-2.2 1.4;12.0 -8.0;-3.8 2.6;6.0 -4.0;0.0 0.0;0.0 0.0;1.8 -1.6;-10.0 9.0;3.2 -2.9;-5.0 4.5;0.0 0.0;0.0 0.0;-2.7 -0.7;15.0 4.0;-4.8 -1.3;7.5 2.0;0.0 0.0;0.0 0.0;2.2 1.3;-12.0 -7.0;3.8 2.2;-6.0 -3.5;0.0 0.0;0.0 0.0;-1.6 -1.8;9.0 10.0;-2.9 -3.2;4.5 5.0;0.0 0.0;0.0 0.0;1.4 -0.9;-8.0 5.0;2.6 -1.6;-4.0 2.5;0.0 0.0;0 0" keyTimes="0;0.06571;0.06929;0.07143;0.07464;0.07857;0.08429;0.20857;0.21214;0.21429;0.2175;0.22143;0.22714;0.35143;0.355;0.35714;0.36036;0.36429;0.37;0.49429;0.49786;0.5;0.50321;0.50714;0.51286;0.63714;0.64071;0.64286;0.64607;0.65;0.65571;0.78;0.78357;0.78571;0.78893;0.79286;0.79857;0.92286;0.92643;0.92857;0.93179;0.93571;0.94143;1" dur="28s" repeatCount="indefinite"/>
 <g transform="translate(159.8,44)">
 <g fill="#1D5180" opacity=".65" filter="url(#soft)">
 <text x="0" y="16.1" xml:space="preserve" font-size="7.0">                                                                                                     ░░░      </text>
@@ -358,7 +360,7 @@
 <text x="0" y="515.2" xml:space="preserve" font-size="7.0">                                                            ▀████   ██▀▀</text>
 <text x="0" y="523.2" xml:space="preserve" font-size="7.0">                                                            ▀▀▀██████▀▀</text>
 <text x="0" y="531.3" xml:space="preserve" font-size="7.0">                                                              ▀▀▀▀▀▀▀▀</text>
-</g></g>
+</g>
 <g class="strike" id="strike-white" opacity="0">
 <animate attributeName="opacity" values="0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0;1;0.22;0;0" keyTimes="0;0.06714;0.07143;0.07786;0.08929;0.21;0.21429;0.22071;0.23214;0.35286;0.35714;0.36357;0.375;0.49571;0.5;0.50643;0.51786;0.63857;0.64286;0.64929;0.66071;0.78143;0.78571;0.79214;0.80357;0.92429;0.92857;0.935;0.94643;1" dur="28s" repeatCount="indefinite"/>
 <g fill="#E9D5FF" opacity=".7" filter="url(#soft)">
@@ -495,12 +497,14 @@
 <text x="0" y="523.2" xml:space="preserve" font-size="7.0">                                                            ▀▀▀██████▀▀</text>
 <text x="0" y="531.3" xml:space="preserve" font-size="7.0">                                                              ▀▀▀▀▀▀▀▀</text>
 </g></g>
+</g>
 <g>
 <animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.93;.945;.96;1" dur="6.4s" repeatCount="indefinite"/>
 <circle cx="373.8" cy="175.2" r="13" fill="url(#eye)" filter="url(#eyeGlow)"><animate attributeName="opacity" values=".7;1;.7" dur="3.2s" repeatCount="indefinite"/></circle>
 <circle cx="373.8" cy="175.2" r="4.6" fill="#FBF0FF"/>
 <circle cx="467.0" cy="166.4" r="13" fill="url(#eye)" filter="url(#eyeGlow)"><animate attributeName="opacity" values=".7;1;.7" dur="3.2s" repeatCount="indefinite"/></circle>
 <circle cx="467.0" cy="166.4" r="4.6" fill="#FBF0FF"/>
+</g>
 </g>
 <ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>
 <g class="strike" id="strike-word-0" opacity="0">
@@ -511,39 +515,39 @@
 </g></g>
 <g class="strike" id="strike-word-1" opacity="0">
 <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.21143;0.21429;0.22679;0.24464;1" dur="28s" repeatCount="indefinite"/>
-<g transform="rotate(-90 132 340)">
-<text x="132" y="340" text-anchor="middle" font-size="22" font-weight="bold" letter-spacing="3" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
-<text x="132" y="340" text-anchor="middle" font-size="22" font-weight="bold" letter-spacing="3" fill="#FFFFFF" stroke="#081831" stroke-width="2.4" paint-order="stroke">PhantomThreads</text>
-</g></g>
-<g class="strike" id="strike-word-2" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.35429;0.35714;0.36964;0.3875;1" dur="28s" repeatCount="indefinite"/>
 <g transform="rotate(55 690 228)">
 <text x="690" y="228" text-anchor="middle" font-size="26" font-weight="bold" letter-spacing="3" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
 <text x="690" y="228" text-anchor="middle" font-size="26" font-weight="bold" letter-spacing="3" fill="#FFFFFF" stroke="#081831" stroke-width="2.9" paint-order="stroke">PhantomThreads</text>
 </g></g>
-<g class="strike" id="strike-word-3" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.49714;0.5;0.5125;0.53036;1" dur="28s" repeatCount="indefinite"/>
+<g class="strike" id="strike-word-2" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.35429;0.35714;0.36964;0.3875;1" dur="28s" repeatCount="indefinite"/>
 <g transform="rotate(-20 300 470)">
 <text x="300" y="470" text-anchor="middle" font-size="32" font-weight="bold" letter-spacing="2" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
 <text x="300" y="470" text-anchor="middle" font-size="32" font-weight="bold" letter-spacing="2" fill="#FFFFFF" stroke="#081831" stroke-width="3.5" paint-order="stroke">PhantomThreads</text>
 </g></g>
-<g class="strike" id="strike-word-4" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.64;0.64286;0.65536;0.67321;1" dur="28s" repeatCount="indefinite"/>
+<g class="strike" id="strike-word-3" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.49714;0.5;0.5125;0.53036;1" dur="28s" repeatCount="indefinite"/>
 <g transform="rotate(-3 245 112)">
 <text x="245" y="112" text-anchor="middle" font-size="20" font-weight="bold" letter-spacing="7" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
 <text x="245" y="112" text-anchor="middle" font-size="20" font-weight="bold" letter-spacing="7" fill="#FFFFFF" stroke="#081831" stroke-width="2.2" paint-order="stroke">PhantomThreads</text>
 </g></g>
-<g class="strike" id="strike-word-5" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.78286;0.78571;0.79821;0.81607;1" dur="28s" repeatCount="indefinite"/>
-<g transform="rotate(90 755 350)">
-<text x="755" y="350" text-anchor="middle" font-size="24" font-weight="bold" letter-spacing="4" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
-<text x="755" y="350" text-anchor="middle" font-size="24" font-weight="bold" letter-spacing="4" fill="#FFFFFF" stroke="#081831" stroke-width="2.6" paint-order="stroke">PhantomThreads</text>
-</g></g>
-<g class="strike" id="strike-word-6" opacity="0">
-<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.92571;0.92857;0.94107;0.95893;1" dur="28s" repeatCount="indefinite"/>
+<g class="strike" id="strike-word-4" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.64;0.64286;0.65536;0.67321;1" dur="28s" repeatCount="indefinite"/>
 <g transform="rotate(4 470 545)">
 <text x="470" y="545" text-anchor="middle" font-size="24" font-weight="bold" letter-spacing="6" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
 <text x="470" y="545" text-anchor="middle" font-size="24" font-weight="bold" letter-spacing="6" fill="#FFFFFF" stroke="#081831" stroke-width="2.6" paint-order="stroke">PhantomThreads</text>
+</g></g>
+<g class="strike" id="strike-word-5" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.78286;0.78571;0.79821;0.81607;1" dur="28s" repeatCount="indefinite"/>
+<g transform="rotate(-4 440 286)">
+<text x="440" y="286" text-anchor="middle" font-size="28" font-weight="bold" letter-spacing="4" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
+<text x="440" y="286" text-anchor="middle" font-size="28" font-weight="bold" letter-spacing="4" fill="#FFFFFF" stroke="#081831" stroke-width="3.1" paint-order="stroke">PhantomThreads</text>
+</g></g>
+<g class="strike" id="strike-word-6" opacity="0">
+<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.92571;0.92857;0.94107;0.95893;1" dur="28s" repeatCount="indefinite"/>
+<g transform="rotate(55 690 228)">
+<text x="690" y="228" text-anchor="middle" font-size="26" font-weight="bold" letter-spacing="3" fill="#A855F7" opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>
+<text x="690" y="228" text-anchor="middle" font-size="26" font-weight="bold" letter-spacing="3" fill="#FFFFFF" stroke="#081831" stroke-width="2.9" paint-order="stroke">PhantomThreads</text>
 </g></g>
 <text x="440" y="336" fill="#E6EDF3" font-size="36" text-anchor="middle" letter-spacing="-0.5">FlyPhantomFly</text>
 <text x="440" y="366" fill="#C9D1D9" font-size="13" text-anchor="middle">i break android phones, mostly on purpose.</text>
