@@ -125,8 +125,11 @@ Everything is in `scripts/render_profile.py`:
   (2, 6, 10, 14, 18, 22, 26), so one lands every 4s. `strike_bolts` holds
   the seven paths (center, far left, mid right, left, far right, mid left,
   right); the lone `strike-far` bolt runs on its own 9.7s clock.
-  `BOLT_PULSE`, `FLASH_PULSE` and `WORD_PULSE` shape each hit. All strike
-  groups carry `class="strike"`, which the `<style>` block hides under
+  `BOLT_PULSE`, `FLASH_PULSE` and `WORD_PULSE` shape each hit.
+  `word_placements` pairs each strike with its own `(x, y, angle, size,
+  spacing)` for the `PhantomThreads` mark, so the name lands across the
+  frame instead of repeating in one spot. All strike groups carry
+  `class="strike"`, which the `<style>` block hides under
   `prefers-reduced-motion`.
 - **Identity:** the `FlyPhantomFly` name, the tagline and the
   `KERNELSU / NEOZYGISK / VECTOR / SELINUX ENFORCING` line are the three
@@ -188,7 +191,7 @@ date.
 | Workflow fails to push | Settings → Actions → General → Workflow permissions → **Read and write** |
 | Glow is off the eyes | Re-check the two `(gx, gy)` eye coordinates in `render_profile.py` against the art grid |
 | Lightning fires too often / too bright | `CYCLE` is the loop (28s) and `STRIKE_TIMES` is the hit list; the peak of the white flash is the `1` in `FLASH_PULSE` |
-| PhantomThreads crowds the title | Move both `y="286"` values and the `rotate(-4 440 286)` origin up a few pixels |
+| PhantomThreads crowds the title or an edge | Edit the matching `(x, y, angle, size, spacing)` row in `word_placements`; keep the text centre at least half its width from the frame edge |
 | Art is a shapeless blob | The SAM prompts no longer match the photo. Re-tune the `PARTS` points/box in `trace_art.py`, or check that rembg got the whole subject |
 | Snake is still the old blue | The snake workflow has not run since the color change; run **contribution snake** manually and hard-refresh |
 | Text is misaligned | The SVG assumes a monospace font. Keep the `DejaVu Sans Mono, ui-monospace, …` family list |

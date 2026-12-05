@@ -295,7 +295,15 @@ def main() -> None:
     WORD_PULSE = [(-.08, 0), (0, 1), (.35, 1), (.85, 0)]
     FAR_PULSE = [(-.35, 0), (-.15, .6), (0, .5), (.2, .1), (.55, 0)]
     flash_vals, flash_keys = pulse(STRIKE_TIMES, FLASH_PULSE)
-    word_vals, word_keys = pulse(STRIKE_TIMES, WORD_PULSE)
+    word_placements = [
+        (440, 286, -4, 28, 4),   # center, just above the title
+        (132, 340, -90, 22, 3),  # left edge, reading upward
+        (690, 228, 55, 26, 3),   # right wing, diagonal
+        (300, 470, -20, 32, 2),  # lower left, big
+        (245, 112, -3, 20, 7),   # upper left, small and wide
+        (755, 350, 90, 24, 4),   # right edge, reading downward
+        (470, 545, 4, 24, 6),    # bottom center
+    ]
 
     # one bolt per 4s slot, in an order that jumps around the frame
     strike_bolts = [
@@ -546,21 +554,25 @@ def main() -> None:
 
     add('<ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>')
 
-    # PhantomThreads arrives with the strike, riding the bolt through the frame
-    add('<g class="strike" id="strike-word" opacity="0">')
-    add(flicker(word_vals, word_keys))
-    add('<g transform="rotate(-4 440 286)">')
-    add(
-        '<text x="440" y="286" text-anchor="middle" font-size="28" '
-        'font-weight="bold" letter-spacing="4" fill="#A855F7" opacity=".9" '
-        'filter="url(#eyeGlow)">PhantomThreads</text>'
-    )
-    add(
-        '<text x="440" y="286" text-anchor="middle" font-size="28" '
-        'font-weight="bold" letter-spacing="4" fill="#FFFFFF" stroke="#081831" '
-        'stroke-width="3" paint-order="stroke">PhantomThreads</text>'
-    )
-    add("</g></g>")
+    # PhantomThreads arrives with each strike, in a different spot and angle
+    for i, (wx, wy, angle, size, spacing) in enumerate(word_placements):
+        vals, keys = pulse([STRIKE_TIMES[i]], WORD_PULSE)
+        sw = round(size * 0.11, 1)
+        add(f'<g class="strike" id="strike-word-{i}" opacity="0">')
+        add(flicker(vals, keys))
+        add(f'<g transform="rotate({angle} {wx} {wy})">')
+        add(
+            f'<text x="{wx}" y="{wy}" text-anchor="middle" font-size="{size}" '
+            f'font-weight="bold" letter-spacing="{spacing}" fill="#A855F7" '
+            f'opacity=".9" filter="url(#eyeGlow)">PhantomThreads</text>'
+        )
+        add(
+            f'<text x="{wx}" y="{wy}" text-anchor="middle" font-size="{size}" '
+            f'font-weight="bold" letter-spacing="{spacing}" fill="#FFFFFF" '
+            f'stroke="#081831" stroke-width="{sw}" paint-order="stroke">'
+            "PhantomThreads</text>"
+        )
+        add("</g></g>")
 
     txt(cx, 336, "FlyPhantomFly", "#E6EDF3", 36, anchor="middle", ls=-.5)
     txt(cx, 366, "i break android phones, mostly on purpose.", "#C9D1D9", 13, anchor="middle")
