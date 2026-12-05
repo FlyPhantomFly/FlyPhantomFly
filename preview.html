@@ -2,8 +2,9 @@
 <!-- ───────────────────────────────────────────────────────────────
      Local preview of the GitHub profile README.
      Open in a browser:  xdg-open preview.html
-     The image is the committed profile/profile.svg, so the hover,
-     blink, matrix sweep and cursor animations play right here.
+     The dashboard and activity graph are the committed SVGs, so the
+     hover, blink, matrix sweep, draw-in and cursor animations play
+     right here. The snake and the visitor badge load from GitHub.
      ─────────────────────────────────────────────────────────────── -->
 <html lang="en">
 <head>
@@ -43,6 +44,10 @@
   }
   .links a { color: #2f789f; text-decoration: none; }
   .links a:hover { color: #8fc7e8; text-decoration: underline; }
+  .badge { margin: 10px 0 18px; text-align: center; }
+  .badge img { height: 20px; vertical-align: middle; }
+  .panel { margin: 0 0 14px; }
+  .panel img { display: block; width: 100%; height: auto; border-radius: 6px; }
   .foot {
     margin-top: 26px;
     padding-top: 14px;
@@ -56,10 +61,10 @@
 </head>
 <body>
 <div class="wrap">
-  <p class="note">local preview · the committed svg, animations play</p>
+  <p class="note">local preview · committed svgs, animations play</p>
 
   <a href="https://github.com/FlyPhantomFly">
-    <img class="shot" src="profile/profile.svg" alt="a winged android phantom traced from the profile photo, drawn in ascii, pink eyes glowing, over an icy mountain" />
+    <img class="shot" src="profile/profile.svg" alt="a winged android phantom traced from the profile photo, drawn in ascii, purple eyes glowing, over an icy mountain" />
   </a>
 
   <p class="links">
@@ -72,8 +77,20 @@
     <a href="https://github.com/FlyPhantomFly/android-renef-mcp">android-renef-mcp</a>
   </p>
 
+  <p class="badge">
+    <a href="https://github.com/FlyPhantomFly"><img src="https://komarev.com/ghpvc/?username=FlyPhantomFly&label=VISITORS&color=2F789F&style=flat-square" alt="visitor count" /></a>
+  </p>
+
+  <div class="panel">
+    <img src="profile/activity.svg" alt="contribution activity over the last twelve months" />
+  </div>
+
+  <div class="panel">
+    <img src="https://raw.githubusercontent.com/FlyPhantomFly/FlyPhantomFly/output/github-contribution-grid-snake-dark.svg" alt="a snake eating the contribution graph" />
+  </div>
+
   <p class="foot">
-    profile/profile.svg · rendered by scripts/render_profile.py<br />
+    profile/profile.svg + profile/activity.svg · rendered by scripts/render_profile.py<br />
     profile/phantom.txt + the github graphql api · refreshed nightly
   </p>
 </div>

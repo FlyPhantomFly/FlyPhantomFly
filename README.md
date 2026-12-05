@@ -1,22 +1,24 @@
 <!-- ───────────────────────────────────────────────────────────────────
      FlyPhantomFly, github profile readme
 
-     the whole page is one committed svg. github strips scripts from
+     the dashboard is one committed svg. github strips scripts from
      readmes, so the motion is smil inside the image: the phantom
      hovers, the eyes blink, the matrix sweeps, the cursor blinks.
 
      profile/phantom.txt is the half-block trace of the avatar photo.
-     scripts/render_profile.py rebuilds the svg from live graphql data
-     (contributions, repos, languages), and
-     .github/workflows/stats-cards.yml commits it nightly.
+     scripts/render_profile.py rebuilds profile/profile.svg and
+     profile/activity.svg from live graphql data (contributions, repos,
+     languages), and .github/workflows/stats-cards.yml commits them
+     nightly. the snake is built by .github/workflows/snake.yml into
+     the output branch with the same dots and a purple snake.
 
      palette, sampled from the avatar:
-       #081831 night, #1D5180 steel, #2F789F signal, #FF8CE0 eyes
+       #081831 night, #1D5180 steel, #2F789F signal, #A855F7 eyes
      ─────────────────────────────────────────────────────────────────── -->
 
 <div align="center">
   <a href="https://github.com/FlyPhantomFly">
-    <img src="./profile/profile.svg" width="100%" alt="a winged android phantom traced from the profile photo, drawn in ascii, pink eyes glowing, over an icy mountain" />
+    <img src="./profile/profile.svg" width="100%" alt="a winged android phantom traced from the profile photo, drawn in ascii, purple eyes glowing, over an icy mountain" />
   </a>
 </div>
 
@@ -29,3 +31,17 @@ repos →
 <a href="https://github.com/FlyPhantomFly/android-edbg-mcp">android-edbg-mcp</a> ·
 <a href="https://github.com/FlyPhantomFly/android-renef-mcp">android-renef-mcp</a>
 </sub></p>
+
+<p align="center">
+  <a href="https://github.com/FlyPhantomFly">
+    <img src="https://komarev.com/ghpvc/?username=FlyPhantomFly&label=VISITORS&color=2F789F&style=flat-square" alt="visitor count" />
+  </a>
+</p>
+
+<div align="center">
+  <img src="./profile/activity.svg" width="100%" alt="contribution activity over the last twelve months" />
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/FlyPhantomFly/FlyPhantomFly/output/github-contribution-grid-snake-dark.svg" width="100%" alt="a snake eating the contribution graph" />
+</div>

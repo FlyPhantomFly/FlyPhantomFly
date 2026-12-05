@@ -16,6 +16,7 @@ Output:
 
 import html
 import json
+import math
 import os
 import urllib.request
 from collections import defaultdict
@@ -24,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ART_PATH = ROOT / "profile" / "phantom.txt"
 OUT_PATH = ROOT / "profile" / "profile.svg"
+ACTIVITY_PATH = ROOT / "profile" / "activity.svg"
 
 LOGIN = os.environ.get("GITHUB_REPOSITORY_OWNER", "FlyPhantomFly")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -84,6 +86,107 @@ def read_art() -> list[str]:
     if not lines:
         raise SystemExit(f"empty art: {ART_PATH}")
     return lines
+
+
+def render_activity(days: list[dict], total: int, active: int, per_day: int, longest: int) -> None:
+    """The year as a line, in the same palette as the dashboard."""
+    w, h = 880, 258
+    x0, x1 = 40, 840
+    y0, y1 = 60, 190
+    counts = [d["contributionCount"] for d in days]
+    n = len(counts)
+    top = max(5, ((max(counts) + 4) // 5) * 5)
+    xs = [x0 + (x1 - x0) * i / (n - 1) for i in range(n)]
+    ys = [y1 - (c / top) * (y1 - y0) for c in counts]
+    line = "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in zip(xs, ys))
+    area = line + f" L {x1} {y1} L {x0} {y1} Z"
+    length = sum(math.hypot(xs[i] - xs[i - 1], ys[i] - ys[i - 1]) for i in range(1, n))
+
+    svg: list[str] = []
+    add = svg.append
+
+    def txt(x, y, s, fill="#8B949E", size=8.5, anchor="start", ls=1.2):
+        attrs = [f'x="{x}"', f'y="{y}"', f'fill="{fill}"', f'font-size="{size}"']
+        if anchor != "start":
+            attrs.append(f'text-anchor="{anchor}"')
+        if ls is not None:
+            attrs.append(f'letter-spacing="{ls}"')
+        add(f'<text {" ".join(attrs)}>{html.escape(s, quote=False)}</text>')
+
+    add(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}" font-family="DejaVu Sans Mono, ui-monospace, '
+        'SFMono-Regular, Menlo, Consolas, monospace" role="img">'
+    )
+    add(
+        "<title>contribution activity</title>"
+        f"<desc>{total} contributions over the last 12 months, {active} active days, "
+        f"{longest}-day longest streak.</desc>"
+    )
+    add(
+        '''<defs>
+<linearGradient id="abg" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#081831"/><stop offset=".6" stop-color="#0A1526"/><stop offset="1" stop-color="#070F1B"/>
+</linearGradient>
+<linearGradient id="aarea" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2F789F" stop-opacity=".5"/><stop offset="1" stop-color="#1D5180" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="aline" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#2F789F"/><stop offset=".45" stop-color="#8FC7E8"/><stop offset="1" stop-color="#B06CFF"/>
+</linearGradient>
+<filter id="aglow" x="-5%" y="-20%" width="110%" height="140%">
+  <feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+</defs>'''
+    )
+    add(f'<rect width="{w}" height="{h}" fill="url(#abg)"/>')
+    add('<g stroke="#2F789F" opacity=".05">')
+    for x in range(0, w, 44):
+        add(f'<line x1="{x}" y1="0" x2="{x}" y2="{h}"/>')
+    for y in range(0, h, 44):
+        add(f'<line x1="0" y1="{y}" x2="{w}" y2="{y}"/>')
+    add("</g>")
+
+    txt(40, 26, "CONTRIBUTION ACTIVITY", "#8B949E", 9, ls=1.8)
+    txt(840, 26, "LAST 12 MONTHS / UPDATED NIGHTLY", "#8B949E", 8, anchor="end")
+    add('<line x1="40" y1="40" x2="840" y2="40" stroke="#1D5180" opacity=".45"/>')
+
+    for gy, label in ((y0, str(top)), ((y0 + y1) // 2, str(top // 2)), (y1, "0")):
+        txt(34, gy + 3, label, "#8B949E", 7, anchor="end", ls=.5)
+        add(f'<line x1="{x0}" y1="{gy}" x2="{x1}" y2="{gy}" stroke="#1D5180" opacity=".18"/>')
+
+    add(f'<path d="{area}" fill="url(#aarea)" opacity="0">'
+        '<animate attributeName="opacity" from="0" to="1" dur="1.2s" fill="freeze"/></path>')
+    add(f'<path d="{line}" fill="none" stroke="#2F789F" stroke-width="3" opacity=".3" filter="url(#aglow)"/>')
+    add(
+        f'<path d="{line}" fill="none" stroke="url(#aline)" stroke-width="1.5" '
+        f'stroke-linejoin="round" stroke-linecap="round" '
+        f'stroke-dasharray="{length:.0f}" stroke-dashoffset="{length:.0f}">'
+        f'<animate attributeName="stroke-dashoffset" from="{length:.0f}" to="0" dur="2.2s" fill="freeze"/>'
+        "</path>"
+    )
+    add('<g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="1s" begin="1.4s" fill="freeze"/>')
+    for x, y, c in zip(xs, ys, counts):
+        if c:
+            add(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.5" fill="#B06CFF" opacity=".8"/>')
+    add("</g>")
+
+    month_names = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+    seen = set()
+    for i, day in enumerate(days):
+        key = (int(day["date"][:4]), int(day["date"][5:7]))
+        if key not in seen:
+            seen.add(key)
+            lx = min(max(xs[i], 50), 830)
+            txt(round(lx), 210, month_names[key[1] - 1], "#8B949E", 7.5, anchor="middle", ls=1)
+
+    add('<line x1="40" y1="224" x2="840" y2="224" stroke="#1D5180" opacity=".45"/>')
+    txt(40, 244, f"{total} CONTRIBUTIONS  /  {active} ACTIVE DAYS", "#8B949E", 8.5)
+    txt(840, 244, f"{per_day} PER DAY  /  {longest}-DAY LONGEST STREAK", "#8B949E", 8.5, anchor="end")
+    add("</svg>")
+
+    ACTIVITY_PATH.write_text("\n".join(svg) + "\n")
+    print(f"wrote {ACTIVITY_PATH.relative_to(ROOT)} ({ACTIVITY_PATH.stat().st_size} bytes)")
 
 
 def main() -> None:
@@ -163,7 +266,7 @@ def main() -> None:
     )
     add(
         "<title>FlyPhantomFly</title>"
-        "<desc>a winged android phantom drawn in ascii, pink eyes glowing, "
+        "<desc>a winged android phantom drawn in ascii, purple eyes glowing, "
         "over an icy mountain. i break android phones, mostly on purpose.</desc>"
     )
     add(
@@ -186,7 +289,7 @@ def main() -> None:
   <stop offset="1" stop-color="#081831" stop-opacity="0"/>
 </radialGradient>
 <radialGradient id="eye">
-  <stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#FFD4FF"/><stop offset=".7" stop-color="#FF8CE0" stop-opacity=".7"/><stop offset="1" stop-color="#FF8CE0" stop-opacity="0"/>
+  <stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#E9D5FF"/><stop offset=".7" stop-color="#A855F7" stop-opacity=".75"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
 </radialGradient>
 <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
   <feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -232,27 +335,38 @@ def main() -> None:
     add('<animateTransform attributeName="transform" type="scale" values="1 1; 1.012 1.025; 1 1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>')
     add(f'<g transform="translate({-cx} {-cy})">')
 
-    add(f'<g transform="translate({ax:.1f},{ay})" filter="url(#soft)">')
+    edge_chars = set("█▀▄")
+    add(f'<g transform="translate({ax:.1f},{ay})">')
+    add('<g fill="#1D5180" opacity=".65" filter="url(#soft)">')
     for i, line in enumerate(art):
-        if not line.strip():
-            continue
-        add(
-            f'<text x="0" y="{i * lh:.1f}" xml:space="preserve" '
-            f'font-size="{fs}" fill="url(#art)">{html.escape(line, quote=False)}</text>'
-        )
+        fill_line = "".join(ch if ch not in edge_chars and ch != " " else " " for ch in line)
+        if fill_line.strip():
+            add(
+                f'<text x="0" y="{i * lh:.1f}" xml:space="preserve" '
+                f'font-size="{fs}">{html.escape(fill_line, quote=False)}</text>'
+            )
     add("</g>")
+    add('<g fill="url(#art)" filter="url(#soft)">')
+    for i, line in enumerate(art):
+        edge_line = "".join(ch if ch in edge_chars else " " for ch in line)
+        if edge_line.strip():
+            add(
+                f'<text x="0" y="{i * lh:.1f}" xml:space="preserve" '
+                f'font-size="{fs}">{html.escape(edge_line, quote=False)}</text>'
+            )
+    add("</g></g>")
 
 
     add("<g>")
     add('<animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.93;.945;.96;1" dur="6.4s" repeatCount="indefinite"/>')
-    for gx, gy in ((56, 18), (78, 17)):
+    for gx, gy in ((51.7, 15.8), (74.2, 14.7)):
         ex = ax + gx * cw
         ey = ay + gy * lh
         add(
             f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="13" fill="url(#eye)" filter="url(#eyeGlow)">'
             '<animate attributeName="opacity" values=".7;1;.7" dur="3.2s" repeatCount="indefinite"/></circle>'
         )
-        add(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.6" fill="#FFF2FF"/>')
+        add(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.6" fill="#FBF0FF"/>')
     add("</g>")
 
     add('<ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>')
@@ -369,6 +483,8 @@ def main() -> None:
     txt(cx, 1424, "my phone often hates me", "#C9D1D9", 8.5, anchor="middle")
     txt(840, 1424, "curiosity > warranty", "#C9D1D9", 8.5, anchor="end")
     add("</svg>")
+
+    render_activity(days, total, active, per_day, longest)
 
     OUT_PATH.write_text("\n".join(svg) + "\n")
     print(f"wrote {OUT_PATH.relative_to(ROOT)} ({OUT_PATH.stat().st_size} bytes)")

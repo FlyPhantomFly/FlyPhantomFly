@@ -1,10 +1,11 @@
 # ─────────────────────────────────────────────────────────────────
 #  Profile render — one svg, rebuilt from live github data.
 #
-#  profile/profile.svg is the whole profile page: the ascii phantom,
-#  the current work, the contribution matrix and the language bars.
-#  scripts/render_profile.py queries the graphql api for the numbers
-#  and writes the svg; this workflow commits it.
+#  profile/profile.svg is the dashboard: the ascii phantom, the
+#  current work, the contribution matrix and the language bars.
+#  profile/activity.svg is the line graph below it. Both are rebuilt
+#  from the graphql api by scripts/render_profile.py; this workflow
+#  commits them. The snake has its own workflow.
 #
 #  The github-readme-stats cards are still rendered below as a
 #  fallback / for the PhantomThreads shadow, but the README no longer
