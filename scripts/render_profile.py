@@ -259,6 +259,35 @@ def main() -> None:
             return "#2F789F"
         return "#6FA8C9"
 
+    MAIN_DUR = 13
+    MAIN_KEYS = "0;.30;.306;.311;.316;.321;.327;.339;.38;1"
+    WORD_KEYS = "0;.30;.306;.311;.316;.321;.327;.355;.385;.43;1"
+    FAR_DUR = 23
+    FAR_KEYS = "0;.60;.606;.611;.616;.621;.627;.639;.68;1"
+
+    def flicker(values, dur=MAIN_DUR, keys=MAIN_KEYS):
+        return (
+            f'<animate attributeName="opacity" values="{values}" '
+            f'keyTimes="{keys}" dur="{dur}s" repeatCount="indefinite"/>'
+        )
+
+    bolts = [
+        (
+            "M 470 -10 L 448 54 L 482 92 L 452 128 L 470 168 L 438 214 "
+            "L 462 258 L 430 306 L 450 352 L 418 402 L 440 452 L 408 506 "
+            "L 428 560 L 402 620",
+            6.0,
+            .55,
+        ),
+        ("M 452 128 L 392 158 L 410 196 L 352 232 L 366 276", 3.0, .38),
+        ("M 470 168 L 540 142 L 522 106 L 596 74", 2.6, .32),
+        ("M 418 402 L 340 436 L 356 480 L 300 512", 2.4, .3),
+    ]
+    far_bolts = [
+        ("M 762 18 L 740 68 L 772 106 L 744 148 L 760 192 L 732 238 L 750 284", 3.2, .5),
+        ("M 740 68 L 686 96 L 700 130 L 652 156", 1.8, .32),
+    ]
+
     add(
         '<svg xmlns="http://www.w3.org/2000/svg" width="880" height="1450" '
         'viewBox="0 0 880 1450" font-family="DejaVu Sans Mono, ui-monospace, '
@@ -268,6 +297,11 @@ def main() -> None:
         "<title>FlyPhantomFly</title>"
         "<desc>a winged android phantom drawn in ascii, purple eyes glowing, "
         "over an icy mountain. i break android phones, mostly on purpose.</desc>"
+    )
+    add(
+        "<style>@media (prefers-reduced-motion: reduce){"
+        "#strike-sky,#strike-far,#strike-white,#strike-word{display:none}}"
+        "</style>"
     )
     add(
         '''<defs>
@@ -291,6 +325,15 @@ def main() -> None:
 <radialGradient id="eye">
   <stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#E9D5FF"/><stop offset=".7" stop-color="#A855F7" stop-opacity=".75"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
 </radialGradient>
+<linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E9D5FF"/><stop offset="1" stop-color="#A855F7"/>
+</linearGradient>
+<radialGradient id="flash" cx=".5" cy=".45" r=".55">
+  <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".45" stop-color="#E9D5FF" stop-opacity=".22"/><stop offset="1" stop-color="#7C3AED" stop-opacity="0"/>
+</radialGradient>
+<filter id="boltGlow" x="-30%" y="-30%" width="160%" height="160%">
+  <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
 <filter id="soft" x="-10%" y="-10%" width="120%" height="120%">
   <feGaussianBlur stdDeviation="1.1" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
@@ -326,6 +369,28 @@ def main() -> None:
     txt(840, 26, "PARROT OS 7.4  /  CPH2487  /  ANDROID 16", "#8B949E", 8.5, anchor="end", ls=1.2)
     rule(38, op=.55)
 
+    # the strike happens behind the phantom, so the silhouette stays readable
+    add('<g id="strike-sky" opacity="0">')
+    add(flicker("0;0;1;.12;.8;0;1;.28;0;0"))
+    add('<rect width="880" height="620" fill="url(#flash)"/>')
+    add('<g fill="none" stroke="url(#bolt)" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">')
+    for d, w, op in bolts:
+        add(f'<path d="{d}" stroke-width="{w}" opacity="{op}"/>')
+    add("</g>")
+    add('<g fill="none" stroke="#FFFFFF" stroke-linejoin="round" stroke-linecap="round">')
+    add(f'<path d="{bolts[0][0]}" stroke-width="1.8"/>')
+    for d, _, op in bolts[1:]:
+        add(f'<path d="{d}" stroke-width="1.1" opacity="{op + .3:.2f}"/>')
+    add("</g></g>")
+
+    # a distant one on its own clock, so the rhythm is not mechanical
+    add('<g id="strike-far" opacity="0">')
+    add(flicker("0;0;.55;.05;.4;0;.55;.12;0;0", FAR_DUR, FAR_KEYS))
+    add('<g fill="none" stroke="#BFE6FA" stroke-linejoin="round" stroke-linecap="round" filter="url(#boltGlow)">')
+    for d, w, op in far_bolts:
+        add(f'<path d="{d}" stroke-width="{w}" opacity="{op}"/>')
+    add("</g></g>")
+
     add("<g>")
     add('<animateTransform attributeName="transform" type="translate" values="0 0; 0 -4; 0 0" dur="6.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>')
     add("<g>")
@@ -356,6 +421,27 @@ def main() -> None:
             )
     add("</g></g>")
 
+    # the same trace, lit solid white for a frame or two, on the timer
+    add('<g id="strike-white" opacity="0">')
+    add(flicker("0;0;0;0;0;0;.92;0;0;0"))
+    add('<g fill="#E9D5FF" opacity=".7" filter="url(#soft)">')
+    for i, line in enumerate(art):
+        fill_line = "".join(ch if ch not in edge_chars and ch != " " else " " for ch in line)
+        if fill_line.strip():
+            add(
+                f'<text x="0" y="{i * lh:.1f}" xml:space="preserve" '
+                f'font-size="{fs}">{html.escape(fill_line, quote=False)}</text>'
+            )
+    add("</g>")
+    add('<g fill="#FFFFFF" filter="url(#soft)">')
+    for i, line in enumerate(art):
+        edge_line = "".join(ch if ch in edge_chars else " " for ch in line)
+        if edge_line.strip():
+            add(
+                f'<text x="0" y="{i * lh:.1f}" xml:space="preserve" '
+                f'font-size="{fs}">{html.escape(edge_line, quote=False)}</text>'
+            )
+    add("</g></g>")
 
     add("<g>")
     add('<animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.93;.945;.96;1" dur="6.4s" repeatCount="indefinite"/>')
@@ -370,6 +456,23 @@ def main() -> None:
     add("</g>")
 
     add('<ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>')
+
+    # PhantomThreads arrives with the strike, riding the bolt through the frame
+    add('<g id="strike-word" opacity="0">')
+    add(flicker("0;0;0;0;0;0;1;1;.8;0;0", keys=WORD_KEYS))
+    add('<g transform="rotate(-4 440 286)">')
+    add(
+        '<text x="440" y="286" text-anchor="middle" font-size="28" '
+        'font-weight="bold" letter-spacing="4" fill="#A855F7" opacity=".9" '
+        'filter="url(#eyeGlow)">PhantomThreads</text>'
+    )
+    add(
+        '<text x="440" y="286" text-anchor="middle" font-size="28" '
+        'font-weight="bold" letter-spacing="4" fill="#FFFFFF" stroke="#081831" '
+        'stroke-width="3" paint-order="stroke">PhantomThreads</text>'
+    )
+    add("</g></g>")
+
     txt(cx, 336, "FlyPhantomFly", "#E6EDF3", 36, anchor="middle", ls=-.5)
     txt(cx, 366, "i break android phones, mostly on purpose.", "#C9D1D9", 13, anchor="middle")
     txt(cx, 386, "KERNELSU / NEOZYGISK / VECTOR / SELINUX ENFORCING", "#8B949E", 8, anchor="middle", ls=1.5)

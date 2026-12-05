@@ -3,7 +3,9 @@
 
      the dashboard is one committed svg. github strips scripts from
      readmes, so the motion is smil inside the image: the phantom
-     hovers, the eyes blink, the matrix sweeps, the cursor blinks.
+     hovers, the eyes blink, lightning crosses the frame, the matrix
+     sweeps, the cursor blinks. every 13 seconds a strike flashes the
+     phantom white and PhantomThreads rides through it.
 
      profile/phantom.txt is the half-block trace of the avatar photo,
      rebuilt by scripts/trace_art.py with rembg + sam.
@@ -19,7 +21,7 @@
 
 <div align="center">
   <a href="https://github.com/FlyPhantomFly">
-    <img src="./profile/profile.svg" width="100%" alt="a winged android phantom traced from the profile photo, drawn in ascii, purple eyes glowing, over an icy mountain" />
+    <img src="./profile/profile.svg" width="100%" alt="a winged android phantom traced from the profile photo, drawn in ascii, purple eyes glowing, lightning striking through it, over an icy mountain" />
   </a>
 </div>
 

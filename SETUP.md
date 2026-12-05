@@ -119,8 +119,14 @@ glow floats off the face, those two numbers are what to fix.
 Everything is in `scripts/render_profile.py`:
 
 - **Palette:** `#081831` night, `#1D5180` steel, `#2F789F` signal,
-  `#A855F7` purple eyes. The `bg`, `art`, `bar`, `eye` and `aline`
-  gradients are in the SVG `<defs>`.
+  `#A855F7` purple eyes. The `bg`, `art`, `bar`, `eye`, `aline`, `bolt`
+  and `flash` gradients are in the SVG `<defs>`.
+- **Lightning:** `MAIN_DUR` (13s) and `MAIN_KEYS` in the renderer control
+  the main strike and the `PhantomThreads` reveal; `FAR_DUR` / `FAR_KEYS`
+  run the distant bolt on its own clock, so the rhythm never repeats
+  exactly. The groups are `strike-sky`, `strike-far`, `strike-white` and
+  `strike-word`; the last two are what flash the art and show the name.
+  A `<style>` block hides all four under `prefers-reduced-motion`.
 - **Identity:** the `FlyPhantomFly` name, the tagline and the
   `KERNELSU / NEOZYGISK / VECTOR / SELINUX ENFORCING` line are the three
   `txt(cx, …)` calls after the scrim.
@@ -180,6 +186,8 @@ date.
 | Numbers are stale | Run **profile render** manually; check the run log for the printed totals |
 | Workflow fails to push | Settings → Actions → General → Workflow permissions → **Read and write** |
 | Glow is off the eyes | Re-check the two `(gx, gy)` eye coordinates in `render_profile.py` against the art grid |
+| Lightning fires too often / too bright | `MAIN_DUR` is the cycle (13s); the peak of the white flash is the `.92` in the `strike-white` values |
+| PhantomThreads crowds the title | Move both `y="286"` values and the `rotate(-4 440 286)` origin up a few pixels |
 | Art is a shapeless blob | The SAM prompts no longer match the photo. Re-tune the `PARTS` points/box in `trace_art.py`, or check that rembg got the whole subject |
 | Snake is still the old blue | The snake workflow has not run since the color change; run **contribution snake** manually and hard-refresh |
 | Text is misaligned | The SVG assumes a monospace font. Keep the `DejaVu Sans Mono, ui-monospace, …` family list |
