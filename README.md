@@ -5,7 +5,8 @@
      readmes, so the motion is smil inside the image: the phantom
      hovers, the eyes blink, the matrix sweeps, the cursor blinks.
 
-     profile/phantom.txt is the half-block trace of the avatar photo.
+     profile/phantom.txt is the half-block trace of the avatar photo,
+     rebuilt by scripts/trace_art.py with rembg + sam.
      scripts/render_profile.py rebuilds profile/profile.svg and
      profile/activity.svg from live graphql data (contributions, repos,
      languages), and .github/workflows/stats-cards.yml commits them

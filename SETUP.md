@@ -15,8 +15,9 @@ A GitHub profile README only renders from a **special repository**:
 | `README.md` | The profile: dashboard, links, badge, activity, snake |
 | `profile/profile.svg` | The rendered dashboard (don't hand-edit; regenerate it) |
 | `profile/activity.svg` | The contribution line graph (also generated) |
-| `profile/phantom.txt` | The half-block ASCII art, 135 × 67 characters |
+| `profile/phantom.txt` | The half-block ASCII art, 133 × 67 characters |
 | `scripts/render_profile.py` | Queries GitHub, renders both SVGs |
+| `scripts/trace_art.py` | Rebuilds `phantom.txt` from the avatar (rembg + SAM) |
 | `.github/workflows/stats-cards.yml` | Nightly render + commit (`profile render`) |
 | `.github/workflows/snake.yml` | Builds the purple snake into the `output` branch |
 | `preview.html` | Local browser preview of the committed SVGs |
@@ -82,27 +83,34 @@ the README embeds it from `raw.githubusercontent.com`.
 
 ## 5. Change the art
 
-`profile/phantom.txt` is the source. It is a 135 × 67 half-block trace:
-`█` fills a cell, `▀` / `▄` fill half, `░` is the dim body texture, and
-spaces are empty. The renderer draws the `░` layer dark and the block
-edges bright, then puts the eye glow on top.
+`profile/phantom.txt` is the source: a 133 × 67 half-block grid. `█` fills
+a cell, `▀` / `▄` fill half, `▓` is the head, `░` is the rest of the body,
+spaces are empty. The renderer draws the `▓` / `░` layer dark and the
+block edges bright, then puts the eye glow on top.
 
-The trace is built from the avatar, not from the old edge-only pass:
+`scripts/trace_art.py` rebuilds it from the avatar with two models:
 
-1. Download the profile photo as `avatar.png`
-2. Mask the robot with the green/blue channels, not luminance:
-   `G < 85 and B < 120`. The robot is near-black; the mountains are cyan,
-   so this keeps the wings and drops the background
-3. Keep the largest connected component, crop its bbox with a 3 px pad
-4. Resize the mask to 135 × 134 pixels → 135 × 67 half-block cells
-5. Boundary = mask minus its erosion, dilated one pixel; internal folds
-   come from `FIND_EDGES` at a low threshold, restricted to the mask
-6. Encode each 2-pixel cell as `█` / `▀` / `▄`; fill the interior with
-   `░`; drop any disconnected island smaller than the body
+1. **rembg (`u2net`)** mattes the subject, so the mountains are gone
+2. **SAM (`vit_b`)** segments head, wings and body; the seams between
+   those parts that fall inside the subject become bright lines, which is
+   what separates the head from the cape
+3. the avatar's pink eye pixels are punched out, and their centres are
+   printed in character coordinates
+4. `--folds` adds the avatar's own edge map inside the body. It is off by
+   default; the committed art has no folds
 
-The eye positions in `render_profile.py` (`(51.7, 15.8)` and
-`(74.2, 14.7)`) are in that 135 × 67 grid. If you re-trace, re-check them
-or the glow will float off the face.
+```bash
+pip install rembg onnxruntime segment-anything
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+SAM_CKPT=~/sam_vit_b_01ec64.pth \
+  python3 scripts/trace_art.py avatar.png profile/phantom.txt
+```
+
+The SAM prompts (points plus the head box) are the `PARTS` dict at the top
+of the script, tuned to this 460 × 460 avatar. A different photo needs new
+prompts, and the script prints the eye coordinates to paste into
+`render_profile.py` (`(50.8, 16.3)` and `(72.9, 15.2)` today). If the
+glow floats off the face, those two numbers are what to fix.
 
 ---
 
@@ -139,6 +147,9 @@ date.
   `GH_TOKEN=$(gh auth token)`. The query only reads public data.
 - **No dependencies:** the renderer is Python 3 stdlib only
   (`urllib`, `json`, `html`, `math`). No pip install on the runner.
+  `trace_art.py` is the exception: it needs rembg, onnxruntime,
+  segment-anything and CPU torch, plus the 375 MB `vit_b` checkpoint. It
+  is never run by the workflow.
 - **Camo cache:** GitHub proxies images. If the old SVG sticks around,
   hard-refresh; the file on `main` is already correct.
 - **Cron drift:** scheduled runs can be late under load. Manual
@@ -169,6 +180,6 @@ date.
 | Numbers are stale | Run **profile render** manually; check the run log for the printed totals |
 | Workflow fails to push | Settings → Actions → General → Workflow permissions → **Read and write** |
 | Glow is off the eyes | Re-check the two `(gx, gy)` eye coordinates in `render_profile.py` against the art grid |
-| Art is a shapeless blob | The mask picked up a mountain. Re-check the `G < 85 and B < 120` cut and keep only the largest component |
+| Art is a shapeless blob | The SAM prompts no longer match the photo. Re-tune the `PARTS` points/box in `trace_art.py`, or check that rembg got the whole subject |
 | Snake is still the old blue | The snake workflow has not run since the color change; run **contribution snake** manually and hard-refresh |
 | Text is misaligned | The SVG assumes a monospace font. Keep the `DejaVu Sans Mono, ui-monospace, …` family list |

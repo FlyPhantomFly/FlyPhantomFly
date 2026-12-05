@@ -6,7 +6,7 @@ the motion is SMIL inside the image; the numbers are refreshed nightly by
 .github/workflows/stats-cards.yml.
 
 Inputs:
-  profile/phantom.txt   the half-block ascii art, 135 x 67 characters
+  profile/phantom.txt   the half-block ascii art, 133 x 67 characters
   GH_TOKEN              a token that can read the public graphql api
   GITHUB_REPOSITORY_OWNER  defaults to FlyPhantomFly
 
@@ -359,7 +359,7 @@ def main() -> None:
 
     add("<g>")
     add('<animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.93;.945;.96;1" dur="6.4s" repeatCount="indefinite"/>')
-    for gx, gy in ((51.7, 15.8), (74.2, 14.7)):
+    for gx, gy in ((50.8, 16.3), (72.9, 15.2)):
         ex = ax + gx * cw
         ey = ay + gy * lh
         add(
