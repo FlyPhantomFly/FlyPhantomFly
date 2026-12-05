@@ -125,14 +125,11 @@ Everything is in `scripts/render_profile.py`:
   (2, 6, 10, 14, 18, 22, 26), so one lands every 4s. `strike_bolts` holds
   the seven paths (center, far left, mid right, left, far right, mid left,
   right); the lone `strike-far` bolt runs on its own 9.7s clock.
-  `BOLT_PULSE`, `FLASH_PULSE`, `JOLT_PULSE` and `WORD_PULSE` shape each
-  hit. `strike_jolts` gives every strike its own `(dx, dy)` shove, so the
-  silhouette is knocked a different way each time. `word_placements`
-  holds five non-vertical `(x, y, angle, size, spacing)` spots for the
-  `PhantomThreads` mark, cycled across the seven strikes. All strike
-  groups carry `class="strike"`, which the `<style>` block hides under
-  `prefers-reduced-motion`; the same block applies `transform:none` to
-  `#phantom-jolt`, so the silhouette holds still there too.
+  `BOLT_PULSE`, `FLASH_PULSE` and `WORD_PULSE` shape each hit.
+  `word_placements` holds five non-vertical `(x, y, angle, size,
+  spacing)` spots for the `PhantomThreads` mark, cycled across the seven
+  strikes. All strike groups carry `class="strike"`, which the `<style>`
+  block hides under `prefers-reduced-motion`.
 - **Identity:** the `FlyPhantomFly` name, the tagline and the
   `KERNELSU / NEOZYGISK / VECTOR / SELINUX ENFORCING` line are the three
   `txt(cx, …)` calls after the scrim.
@@ -194,7 +191,6 @@ date.
 | Glow is off the eyes | Re-check the two `(gx, gy)` eye coordinates in `render_profile.py` against the art grid |
 | Lightning fires too often / too bright | `CYCLE` is the loop (28s) and `STRIKE_TIMES` is the hit list; the peak of the white flash is the `1` in `FLASH_PULSE` |
 | PhantomThreads crowds the title or an edge | Edit the matching `(x, y, angle, size, spacing)` row in `word_placements`; keep the text centre at least half its width from the frame edge |
-| The silhouette jumps too hard | Lower the `(dx, dy)` pairs in `strike_jolts`; around 4–6 px reads as a flinch, 12–15 px as a hit |
 | Art is a shapeless blob | The SAM prompts no longer match the photo. Re-tune the `PARTS` points/box in `trace_art.py`, or check that rembg got the whole subject |
 | Snake is still the old blue | The snake workflow has not run since the color change; run **contribution snake** manually and hard-refresh |
 | Text is misaligned | The SVG assumes a monospace font. Keep the `DejaVu Sans Mono, ui-monospace, …` family list |

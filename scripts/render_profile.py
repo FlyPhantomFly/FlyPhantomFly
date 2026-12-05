@@ -290,30 +290,9 @@ def main() -> None:
             f'keyTimes="{keys}" dur="{dur}s" repeatCount="indefinite"/>'
         )
 
-    def jolt(times, moves, cycle=CYCLE):
-        """Build a translate animation that knocks the art a different way each hit."""
-        keys = [0.0]
-        vals = ["0 0"]
-        for t, (dx, dy) in zip(times, moves):
-            for dt, m in JOLT_PULSE:
-                k = (t + dt) / cycle
-                if k <= 0 or k >= 1 or k <= keys[-1]:
-                    continue
-                keys.append(k)
-                vals.append(f"{dx * m:.1f} {dy * m:.1f}")
-        if keys[-1] < 1:
-            keys.append(1.0)
-            vals.append("0 0")
-
-        def fmt(a):
-            return ";".join(f"{x:.5f}".rstrip("0").rstrip(".") for x in a)
-
-        return ";".join(vals), fmt(keys)
-
     BOLT_PULSE = [(-.45, 0), (-.28, .85), (-.20, .1), (-.12, .9), (0, 1), (.18, .3), (.6, 0)]
     FLASH_PULSE = [(-.12, 0), (0, 1), (.18, .22), (.5, 0)]
     WORD_PULSE = [(-.08, 0), (0, 1), (.35, 1), (.85, 0)]
-    JOLT_PULSE = [(-.16, 0), (-.06, -.18), (0, 1), (.09, -.32), (.2, .5), (.36, 0)]
     FAR_PULSE = [(-.35, 0), (-.15, .6), (0, .5), (.2, .1), (.55, 0)]
     flash_vals, flash_keys = pulse(STRIKE_TIMES, FLASH_PULSE)
     # five non-vertical spots, cycled across the seven strikes
@@ -323,10 +302,6 @@ def main() -> None:
         (300, 470, -20, 32, 2),  # lower left, big
         (245, 112, -3, 20, 7),   # upper left, small and wide
         (470, 545, 4, 24, 6),    # bottom center
-    ]
-    # one nudge per strike, in a different direction each time
-    strike_jolts = [
-        (-13, -4), (12, -8), (-10, 9), (15, 4), (-12, -7), (9, 10), (-8, 5),
     ]
 
     # one bolt per 4s slot, in an order that jumps around the frame
@@ -413,8 +388,7 @@ def main() -> None:
     )
     add(
         "<style>@media (prefers-reduced-motion: reduce){"
-        ".strike{display:none}"
-        "#phantom-jolt{transform:none !important}}"
+        ".strike{display:none}}"
         "</style>"
     )
     add(
@@ -523,15 +497,6 @@ def main() -> None:
     add(f'<g transform="translate({-cx} {-cy})">')
 
     edge_chars = set("█▀▄")
-
-    # the silhouette takes the hit; every strike knocks it another way
-    add('<g id="phantom-jolt">')
-    jolt_vals, jolt_keys = jolt(STRIKE_TIMES, strike_jolts)
-    add(
-        f'<animateTransform attributeName="transform" type="translate" '
-        f'values="{jolt_vals}" keyTimes="{jolt_keys}" dur="{CYCLE}s" '
-        'repeatCount="indefinite"/>'
-    )
     add(f'<g transform="translate({ax:.1f},{ay})">')
     add('<g fill="#1D5180" opacity=".65" filter="url(#soft)">')
     for i, line in enumerate(art):
@@ -550,10 +515,9 @@ def main() -> None:
                 f'<text x="0" y="{i * lh:.1f}" xml:space="preserve" '
                 f'font-size="{fs}">{html.escape(edge_line, quote=False)}</text>'
             )
-    add("</g>")
+    add("</g></g>")
 
-    # the same trace, lit solid white for a frame or two, on the timer;
-    # kept inside the art translate so it lands exactly on the silhouette
+    # the same trace, lit solid white for a frame or two, on the timer
     add('<g class="strike" id="strike-white" opacity="0">')
     add(flicker(flash_vals, flash_keys))
     add('<g fill="#E9D5FF" opacity=".7" filter="url(#soft)">')
@@ -574,7 +538,6 @@ def main() -> None:
                 f'font-size="{fs}">{html.escape(edge_line, quote=False)}</text>'
             )
     add("</g></g>")
-    add("</g>")
 
     add("<g>")
     add('<animate attributeName="opacity" values="1;1;0;1;1" keyTimes="0;.93;.945;.96;1" dur="6.4s" repeatCount="indefinite"/>')
@@ -586,7 +549,6 @@ def main() -> None:
             '<animate attributeName="opacity" values=".7;1;.7" dur="3.2s" repeatCount="indefinite"/></circle>'
         )
         add(f'<circle cx="{ex:.1f}" cy="{ey:.1f}" r="4.6" fill="#FBF0FF"/>')
-    add("</g>")
     add("</g>")
 
     add('<ellipse cx="440" cy="366" rx="290" ry="86" fill="url(#scrim)"/>')
