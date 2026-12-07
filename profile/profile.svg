@@ -987,6 +987,7 @@
 <rect x="736.0" y="1138.0" width="9.0" height="9.0" rx="1.5" fill="#2F789F"/>
 <rect x="736.0" y="1150.0" width="9.0" height="9.0" rx="1.5" fill="#12395A"/>
 <rect x="748.0" y="1078.0" width="9.0" height="9.0" rx="1.5" fill="#0C1E33"/>
+<rect x="748.0" y="1090.0" width="9.0" height="9.0" rx="1.5" fill="#0C1E33"/>
 <text x="108" y="1098.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">mon</text>
 <text x="108" y="1122.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">wed</text>
 <text x="108" y="1146.0" fill="#8B949E" font-size="7" text-anchor="end" letter-spacing="0.5">fri</text>
