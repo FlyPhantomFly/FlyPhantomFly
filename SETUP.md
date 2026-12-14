@@ -12,20 +12,20 @@ A GitHub profile README only renders from a **special repository**:
 
 | Path | What it is |
 |---|---|
-| `README.md` | The profile: dashboard, links, badge, activity, snake |
+| `README.md` | The profile: dashboard, grouped repo links, badge, activity |
 | `profile/profile.svg` | The rendered dashboard (don't hand-edit; regenerate it) |
 | `profile/activity.svg` | The contribution line graph (also generated) |
 | `profile/phantom.txt` | The half-block ASCII art, 133 × 67 characters |
 | `scripts/render_profile.py` | Queries GitHub, renders both SVGs |
 | `scripts/trace_art.py` | Rebuilds `phantom.txt` from the avatar (rembg + SAM) |
 | `.github/workflows/stats-cards.yml` | Nightly render + commit (`profile render`) |
-| `.github/workflows/snake.yml` | Builds the purple snake into the `output` branch |
 | `preview.html` | Local browser preview of the committed SVGs |
 | `SETUP.md` | This file |
 
-The old `profile/stats.svg`, `profile/top-langs*.svg` and the 3D wall are
-still in the repo / workflows, but the README no longer embeds them. The
-page is the dashboard, two strips, and the links.
+The page is the dashboard, the grouped repo links, the visitor badge and
+the activity graph. The old stats / top-langs cards, the 3D contribution
+wall and the snake were removed; the matrix inside the dashboard covers
+the contribution graph.
 
 ---
 
@@ -74,10 +74,6 @@ The workflow does the same thing every night at 19:00 UTC:
 
 The first run also needs **Settings → Actions → General → Workflow
 permissions → Read and write permissions** so the bot can push.
-
-The snake is separate: `snake.yml` runs on the same cadence, rebuilds
-`github-contribution-grid-snake-dark.svg` into the `output` branch, and
-the README embeds it from `raw.githubusercontent.com`.
 
 ---
 
@@ -135,9 +131,11 @@ Everything is in `scripts/render_profile.py`:
   `txt(cx, …)` calls after the scrim.
 - **Currently:** the `cols` list holds the four cards. Each tuple is
   `(x, name, line 1, line 2, tag)`.
-- **Numbers:** `TOOLS = 97` is the only hardcoded number. Contributions,
-  active days, longest streak, public repos and languages come from the
-  GraphQL query on every run.
+- **Numbers:** nothing is hardcoded. The MCP tool count is read from the
+  `android-re-mcp` description ("… 97 tools …"; `TOOLS_FALLBACK` if that
+  phrase disappears). Source repos counts public non-fork repos only.
+  Contributions, active days, longest streak and languages come from the
+  same GraphQL query on every run.
 - **Activity graph:** `render_activity()` uses the same daily counts as
   the matrix. The `top` rounding, the plot box and the footer copy are
   all local to that function.
@@ -166,17 +164,11 @@ date.
 - **Revert:** `v1-ascii-dashboard` is the first dashboard (pink eyes,
   edge-only trace). Check it out with `git checkout v1-ascii-dashboard`,
   or revert the current commit to roll the files back.
-- **Snake colors:** the dots and snake color live in the `outputs:`
-  query in `snake.yml`. `%23` is the URL-encoded `#`; the action decodes
-  it. Change both the workflow and the README if you point at a
-  different file.
+- **Repo links:** the grouped strip (mcp / jadx-emu / tools) is plain
+  HTML in `README.md` and mirrored in `preview.html`; add a repo to both.
 - **Visitor badge:** the komarev counter is external and counts page
   hits, not unique people. GitHub's camo proxy fetches it, so it moves
   whenever the profile is loaded.
-- **Stats cards:** the workflow still renders the old cards after the
-  profile. They are not embedded, but they cost ~30 seconds and give
-  the PhantomThreads shadow a card. Delete those steps if you want a
-  shorter run.
 
 ---
 
@@ -192,5 +184,4 @@ date.
 | Lightning fires too often / too bright | `CYCLE` is the loop (28s) and `STRIKE_TIMES` is the hit list; the peak of the white flash is the `1` in `FLASH_PULSE` |
 | PhantomThreads crowds the title or an edge | Edit the matching `(x, y, angle, size, spacing)` row in `word_placements`; keep the text centre at least half its width from the frame edge |
 | Art is a shapeless blob | The SAM prompts no longer match the photo. Re-tune the `PARTS` points/box in `trace_art.py`, or check that rembg got the whole subject |
-| Snake is still the old blue | The snake workflow has not run since the color change; run **contribution snake** manually and hard-refresh |
 | Text is misaligned | The SVG assumes a monospace font. Keep the `DejaVu Sans Mono, ui-monospace, …` family list |

@@ -18,6 +18,7 @@ import html
 import json
 import math
 import os
+import re
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
@@ -29,7 +30,8 @@ ACTIVITY_PATH = ROOT / "profile" / "activity.svg"
 
 LOGIN = os.environ.get("GITHUB_REPOSITORY_OWNER", "FlyPhantomFly")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
-TOOLS = 97  # android-re-mcp; update when the tool count changes
+TOOLS_REPO = "android-re-mcp"
+TOOLS_FALLBACK = 97  # used if the repo description stops saying "N tools"
 
 QUERY = """
 query($login: String!) {
@@ -41,10 +43,11 @@ query($login: String!) {
         }
       }
     }
-    all: repositories(first: 1, privacy: PUBLIC, ownerAffiliations: OWNER) {
-      totalCount
+    tools: repository(name: "%s") {
+      description
     }
     source: repositories(first: 100, privacy: PUBLIC, ownerAffiliations: OWNER, isFork: false) {
+      totalCount
       nodes {
         languages(first: 20, orderBy: {field: SIZE, direction: DESC}) {
           edges { size node { name } }
@@ -53,7 +56,14 @@ query($login: String!) {
     }
   }
 }
-"""
+""" % TOOLS_REPO
+
+
+def tool_count(user: dict) -> int:
+    """Read "N tools" from the android-re-mcp description, so the card tracks it."""
+    desc = (user.get("tools") or {}).get("description") or ""
+    m = re.search(r"(\d+)\s+tools", desc)
+    return int(m.group(1)) if m else TOOLS_FALLBACK
 
 
 def fetch() -> dict:
@@ -204,7 +214,8 @@ def main() -> None:
         else:
             run = 0
     per_day = round(total / active) if active else 0
-    repos = user["all"]["totalCount"]
+    repos = user["source"]["totalCount"]
+    tools = tool_count(user)
 
     by_lang: dict[str, int] = defaultdict(int)
     for repo in user["source"]["nodes"]:
@@ -590,7 +601,7 @@ def main() -> None:
     rule(640)
     label(668, "CURRENTLY", "FOUR THINGS ON THE BENCH")
     cols = [
-        (40, "android-re-mcp", "97 tools for android re", "decompile · hook · trace · patch", "MCP SERVER"),
+        (40, "android-re-mcp", f"{tools} tools for android re", "decompile · hook · trace · patch", "MCP SERVER"),
         (250, "jadx-emu", "dalvik in a jadx plugin", "strings · hidden dex · native", "JADX EXTENSION"),
         (460, "dexfile-cli", "dex surgery, from the cli", "info · patch · merge · validate", "CLI"),
         (670, "llm research", "small models, abliterated", "evals · ablation · injection", "SIDE QUEST"),
@@ -609,8 +620,8 @@ def main() -> None:
     label(880, "THE NUMBERS", "LAST 12 MONTHS / UPDATED NIGHTLY")
     nums = [
         (str(total), "CONTRIBUTIONS / 12 MO"),
-        (str(repos), "PUBLIC REPOS"),
-        (str(TOOLS), "MCP TOOLS"),
+        (str(repos), "SOURCE REPOS"),
+        (str(tools), "MCP TOOLS"),
         (str(longest), "LONGEST STREAK"),
     ]
     for i, (n, lab) in enumerate(nums):
