@@ -13,7 +13,8 @@
      scripts/render_profile.py rebuilds profile/profile.svg and
      profile/activity.svg from live graphql data (contributions, repos,
      languages), and .github/workflows/stats-cards.yml commits them
-     nightly.
+     nightly. the snake is built by .github/workflows/snake.yml into
+     the output branch with the same dots and a purple snake.
 
      palette, sampled from the avatar:
        #081831 night, #1D5180 steel, #2F789F signal, #A855F7 eyes
@@ -52,4 +53,8 @@
 
 <div align="center">
   <img src="./profile/activity.svg" width="100%" alt="contribution activity over the last twelve months" />
+</div>
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/FlyPhantomFly/FlyPhantomFly/output/github-contribution-grid-snake-dark.svg" width="100%" alt="a snake eating the contribution graph" />
 </div>

@@ -12,20 +12,20 @@ A GitHub profile README only renders from a **special repository**:
 
 | Path | What it is |
 |---|---|
-| `README.md` | The profile: dashboard, grouped repo links, badge, activity |
+| `README.md` | The profile: dashboard, grouped repo links, badge, activity, snake |
 | `profile/profile.svg` | The rendered dashboard (don't hand-edit; regenerate it) |
 | `profile/activity.svg` | The contribution line graph (also generated) |
 | `profile/phantom.txt` | The half-block ASCII art, 133 × 67 characters |
 | `scripts/render_profile.py` | Queries GitHub, renders both SVGs |
 | `scripts/trace_art.py` | Rebuilds `phantom.txt` from the avatar (rembg + SAM) |
 | `.github/workflows/stats-cards.yml` | Nightly render + commit (`profile render`) |
+| `.github/workflows/snake.yml` | Builds the purple snake into the `output` branch |
 | `preview.html` | Local browser preview of the committed SVGs |
 | `SETUP.md` | This file |
 
 The page is the dashboard, the grouped repo links, the visitor badge and
-the activity graph. The old stats / top-langs cards, the 3D contribution
-wall and the snake were removed; the matrix inside the dashboard covers
-the contribution graph.
+the activity graph and the snake. The old stats / top-langs cards and
+the 3D contribution wall were removed.
 
 ---
 
@@ -164,6 +164,10 @@ date.
 - **Revert:** `v1-ascii-dashboard` is the first dashboard (pink eyes,
   edge-only trace). Check it out with `git checkout v1-ascii-dashboard`,
   or revert the current commit to roll the files back.
+- **Snake colors:** the dots and snake color live in the `outputs:`
+  query in `snake.yml`. `%23` is the URL-encoded `#`; the action decodes
+  it. Change both the workflow and the README if you point at a
+  different file.
 - **Repo links:** the grouped strip (mcp / jadx-emu / tools) is plain
   HTML in `README.md` and mirrored in `preview.html`; add a repo to both.
 - **Visitor badge:** the komarev counter is external and counts page
@@ -184,4 +188,5 @@ date.
 | Lightning fires too often / too bright | `CYCLE` is the loop (28s) and `STRIKE_TIMES` is the hit list; the peak of the white flash is the `1` in `FLASH_PULSE` |
 | PhantomThreads crowds the title or an edge | Edit the matching `(x, y, angle, size, spacing)` row in `word_placements`; keep the text centre at least half its width from the frame edge |
 | Art is a shapeless blob | The SAM prompts no longer match the photo. Re-tune the `PARTS` points/box in `trace_art.py`, or check that rembg got the whole subject |
+| Snake is stale or missing | Run **contribution snake** manually and hard-refresh; it lives on the `output` branch |
 | Text is misaligned | The SVG assumes a monospace font. Keep the `DejaVu Sans Mono, ui-monospace, …` family list |
