@@ -26,6 +26,12 @@ on:
 permissions:
   contents: write
 
+# a push and a manual run can start together; only the newest one
+# should force-push the output branch
+concurrency:
+  group: snake
+  cancel-in-progress: true
+
 jobs:
   generate:
     runs-on: ubuntu-latest
