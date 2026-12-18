@@ -581,11 +581,11 @@
 <text x="40" y="880" fill="#8B949E" font-size="9" letter-spacing="1.8">THE NUMBERS</text>
 <text x="840" y="880" fill="#8B949E" font-size="8" text-anchor="end" letter-spacing="1.2">LAST 12 MONTHS / UPDATED NIGHTLY</text>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
-<text x="140" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">1613</text>
+<text x="140" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">1615</text>
 <text x="140" y="974" fill="#8B949E" font-size="8.5" text-anchor="middle" letter-spacing="1.2">CONTRIBUTIONS / 12 MO</text>
 </g>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
-<text x="340" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">16</text>
+<text x="340" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">17</text>
 <text x="340" y="974" fill="#8B949E" font-size="8.5" text-anchor="middle" letter-spacing="1.2">SOURCE REPOS</text>
 </g>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
@@ -1008,24 +1008,24 @@
 <text x="760" y="1250" fill="#8B949E" font-size="8" text-anchor="end">30.6%</text>
 <text x="40" y="1269" fill="#C9D1D9" font-size="9">javascript</text>
 <rect x="130" y="1262" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1262" width="549.2" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="549.2" dur="1.1s" begin="0.18s" fill="freeze"/></rect>
-<text x="760" y="1269" fill="#8B949E" font-size="8" text-anchor="end">29.0%</text>
+<rect x="130" y="1262" width="549.0" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="549.0" dur="1.1s" begin="0.18s" fill="freeze"/></rect>
+<text x="760" y="1269" fill="#8B949E" font-size="8" text-anchor="end">28.9%</text>
 <text x="40" y="1288" fill="#C9D1D9" font-size="9">kotlin</text>
 <rect x="130" y="1281" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1281" width="204.6" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="204.6" dur="1.1s" begin="0.26s" fill="freeze"/></rect>
+<rect x="130" y="1281" width="204.5" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="204.5" dur="1.1s" begin="0.26s" fill="freeze"/></rect>
 <text x="760" y="1288" fill="#8B949E" font-size="8" text-anchor="end">10.8%</text>
 <text x="40" y="1307" fill="#C9D1D9" font-size="9">java</text>
 <rect x="130" y="1300" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1300" width="166.3" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="166.3" dur="1.1s" begin="0.34s" fill="freeze"/></rect>
+<rect x="130" y="1300" width="166.2" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="166.2" dur="1.1s" begin="0.34s" fill="freeze"/></rect>
 <text x="760" y="1307" fill="#8B949E" font-size="8" text-anchor="end">8.8%</text>
 <text x="40" y="1326" fill="#C9D1D9" font-size="9">rust</text>
 <rect x="130" y="1319" width="580" height="6" fill="#0C1E33"/>
 <rect x="130" y="1319" width="164.1" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="164.1" dur="1.1s" begin="0.42s" fill="freeze"/></rect>
-<text x="760" y="1326" fill="#8B949E" font-size="8" text-anchor="end">8.7%</text>
+<text x="760" y="1326" fill="#8B949E" font-size="8" text-anchor="end">8.6%</text>
 <text x="40" y="1345" fill="#C9D1D9" font-size="9">shell</text>
 <rect x="130" y="1338" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1338" width="118.2" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="118.2" dur="1.1s" begin="0.50s" fill="freeze"/></rect>
-<text x="760" y="1345" fill="#8B949E" font-size="8" text-anchor="end">6.2%</text>
+<rect x="130" y="1338" width="121.0" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="121.0" dur="1.1s" begin="0.50s" fill="freeze"/></rect>
+<text x="760" y="1345" fill="#8B949E" font-size="8" text-anchor="end">6.4%</text>
 <line x1="40" y1="1370" x2="840" y2="1370" stroke="#1D5180" opacity="0.45"/>
 <text x="440" y="1394" fill="#8B949E" font-size="8.5" text-anchor="middle">parrot os 7.4 on metal · the rebuild script is around here somewhere, if only i could find it.</text>
 <text x="40" y="1428" fill="#2F789F" font-size="18">$ exit</text>
