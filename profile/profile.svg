@@ -568,10 +568,10 @@
 <text x="460" y="732" fill="#C9D1D9" font-size="9">dex surgery, from the cli</text>
 <text x="460" y="747" fill="#8B949E" font-size="8.5">info · patch · merge · validate</text>
 <text x="460" y="771" fill="#2F789F" font-size="7" letter-spacing="1.5">CLI</text>
-<text x="670" y="708" fill="#E6EDF3" font-size="15">llm research</text>
-<text x="670" y="732" fill="#C9D1D9" font-size="9">small models, abliterated</text>
-<text x="670" y="747" fill="#8B949E" font-size="8.5">evals · ablation · injection</text>
-<text x="670" y="771" fill="#2F789F" font-size="7" letter-spacing="1.5">SIDE QUEST</text>
+<text x="670" y="708" fill="#E6EDF3" font-size="15">elftrace</text>
+<text x="670" y="732" fill="#C9D1D9" font-size="9">elf + hermes, on device</text>
+<text x="670" y="747" fill="#8B949E" font-size="8.5">disasm · decompile · mcp</text>
+<text x="670" y="771" fill="#2F789F" font-size="7" letter-spacing="1.5">RUST ENGINE + APP</text>
 <line x1="230" y1="690" x2="230" y2="778" stroke="#1D5180" opacity=".3"/>
 <line x1="440" y1="690" x2="440" y2="778" stroke="#1D5180" opacity=".3"/>
 <line x1="650" y1="690" x2="650" y2="778" stroke="#1D5180" opacity=".3"/>

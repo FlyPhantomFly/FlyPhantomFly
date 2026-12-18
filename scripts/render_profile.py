@@ -604,7 +604,7 @@ def main() -> None:
         (40, "android-re-mcp", f"{tools} tools for android re", "decompile · hook · trace · patch", "MCP SERVER"),
         (250, "jadx-emu", "dalvik in a jadx plugin", "strings · hidden dex · native", "JADX EXTENSION"),
         (460, "dexfile-cli", "dex surgery, from the cli", "info · patch · merge · validate", "CLI"),
-        (670, "llm research", "small models, abliterated", "evals · ablation · injection", "SIDE QUEST"),
+        (670, "elftrace", "elf + hermes, on device", "disasm · decompile · mcp", "RUST ENGINE + APP"),
     ]
     for x, name, d1, d2, tag in cols:
         txt(x, 708, name, "#E6EDF3", 15)
