@@ -557,7 +557,7 @@
 <text x="40" y="668" fill="#8B949E" font-size="9" letter-spacing="1.8">CURRENTLY</text>
 <text x="840" y="668" fill="#8B949E" font-size="8" text-anchor="end" letter-spacing="1.2">FOUR THINGS ON THE BENCH</text>
 <text x="40" y="708" fill="#E6EDF3" font-size="15">android-re-mcp</text>
-<text x="40" y="732" fill="#C9D1D9" font-size="9">114 tools for android re</text>
+<text x="40" y="732" fill="#C9D1D9" font-size="9">152 tools for android re</text>
 <text x="40" y="747" fill="#8B949E" font-size="8.5">decompile · hook · trace · patch</text>
 <text x="40" y="771" fill="#2F789F" font-size="7" letter-spacing="1.5">MCP SERVER</text>
 <text x="250" y="708" fill="#E6EDF3" font-size="15">jadx-emu</text>
@@ -581,7 +581,7 @@
 <text x="40" y="880" fill="#8B949E" font-size="9" letter-spacing="1.8">THE NUMBERS</text>
 <text x="840" y="880" fill="#8B949E" font-size="8" text-anchor="end" letter-spacing="1.2">LAST 12 MONTHS / UPDATED NIGHTLY</text>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
-<text x="140" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">1860</text>
+<text x="140" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">1864</text>
 <text x="140" y="974" fill="#8B949E" font-size="8.5" text-anchor="middle" letter-spacing="1.2">CONTRIBUTIONS / 12 MO</text>
 </g>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
@@ -589,7 +589,7 @@
 <text x="340" y="974" fill="#8B949E" font-size="8.5" text-anchor="middle" letter-spacing="1.2">SOURCE REPOS</text>
 </g>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
-<text x="540" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">114</text>
+<text x="540" y="952" fill="#E6EDF3" font-size="42" text-anchor="middle" letter-spacing="-1">152</text>
 <text x="540" y="974" fill="#8B949E" font-size="8.5" text-anchor="middle" letter-spacing="1.2">MCP TOOLS</text>
 </g>
 <g opacity="1"><animate attributeName="opacity" values="0;1" dur=".7s" begin=".1s" fill="freeze"/>
@@ -1006,7 +1006,7 @@
 <text x="760" y="1250" fill="#8B949E" font-size="8" text-anchor="end">31.4%</text>
 <text x="40" y="1269" fill="#C9D1D9" font-size="9">javascript</text>
 <rect x="130" y="1262" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1262" width="536.3" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="536.3" dur="1.1s" begin="0.18s" fill="freeze"/></rect>
+<rect x="130" y="1262" width="536.2" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="536.2" dur="1.1s" begin="0.18s" fill="freeze"/></rect>
 <text x="760" y="1269" fill="#8B949E" font-size="8" text-anchor="end">29.1%</text>
 <text x="40" y="1288" fill="#C9D1D9" font-size="9">rust</text>
 <rect x="130" y="1281" width="580" height="6" fill="#0C1E33"/>
@@ -1014,11 +1014,11 @@
 <text x="760" y="1288" fill="#8B949E" font-size="8" text-anchor="end">10.5%</text>
 <text x="40" y="1307" fill="#C9D1D9" font-size="9">kotlin</text>
 <rect x="130" y="1300" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1300" width="192.4" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="192.4" dur="1.1s" begin="0.34s" fill="freeze"/></rect>
+<rect x="130" y="1300" width="192.3" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="192.3" dur="1.1s" begin="0.34s" fill="freeze"/></rect>
 <text x="760" y="1307" fill="#8B949E" font-size="8" text-anchor="end">10.4%</text>
 <text x="40" y="1326" fill="#C9D1D9" font-size="9">java</text>
 <rect x="130" y="1319" width="580" height="6" fill="#0C1E33"/>
-<rect x="130" y="1319" width="147.8" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="147.8" dur="1.1s" begin="0.42s" fill="freeze"/></rect>
+<rect x="130" y="1319" width="147.9" height="6" fill="url(#bar)"><animate attributeName="width" from="0" to="147.9" dur="1.1s" begin="0.42s" fill="freeze"/></rect>
 <text x="760" y="1326" fill="#8B949E" font-size="8" text-anchor="end">8.0%</text>
 <text x="40" y="1345" fill="#C9D1D9" font-size="9">shell</text>
 <rect x="130" y="1338" width="580" height="6" fill="#0C1E33"/>
