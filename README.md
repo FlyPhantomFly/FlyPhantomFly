@@ -29,7 +29,7 @@
 <p align="center"><sub>
 <b>mcp</b>
 <a href="https://github.com/FlyPhantomFly/android-re-mcp">android-re-mcp</a> ·
-<a href="https://github.com/FlyPhantomFly/android-jadx-mcp">android-jadx-mcp</a> ·
+<a href="https://github.com/FlyPhantomFly/android-jadx-mcp">jadx</a> ·
 <a href="https://github.com/FlyPhantomFly/android-unidbg-mcp">unidbg</a> ·
 <a href="https://github.com/FlyPhantomFly/android-edbg-mcp">edbg</a> ·
 <a href="https://github.com/FlyPhantomFly/android-renef-mcp">renef</a><br />
