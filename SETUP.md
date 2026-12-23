@@ -132,7 +132,7 @@ Everything is in `scripts/render_profile.py`:
 - **Currently:** the `cols` list holds the four cards. Each tuple is
   `(x, name, line 1, line 2, tag)`.
 - **Numbers:** nothing is hardcoded. The MCP tool count is read from the
-  `android-re-mcp` description ("… 114+ tools …"; `TOOLS_FALLBACK` if that
+  `android-re-mcp` description ("… 152 tools …"; `TOOLS_FALLBACK` if that
   phrase disappears). Source repos counts public non-fork repos only.
   Contributions, active days, longest streak and languages come from the
   same GraphQL query on every run.
