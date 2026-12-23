@@ -84,6 +84,9 @@ a cell, `▀` / `▄` fill half, `▓` is the head, `░` is the rest of the bod
 spaces are empty. The renderer draws the `▓` / `░` layer dark and the
 block edges bright, then puts the eye glow on top.
 
+The committed art is hand-edited after tracing (round eyes, one collar
+band, the right arm). Rerunning `trace_art.py` overwrites those edits.
+
 `scripts/trace_art.py` rebuilds it from the avatar with two models:
 
 1. **rembg (`u2net`)** mattes the subject, so the mountains are gone
@@ -164,6 +167,9 @@ date.
 - **Revert:** `v1-ascii-dashboard` is the first dashboard (pink eyes,
   edge-only trace). Check it out with `git checkout v1-ascii-dashboard`,
   or revert the current commit to roll the files back.
+  `v3-before-art-cleanup` is the last art before the hand edits; restore
+  just that with `git checkout v3-before-art-cleanup -- profile/phantom.txt`,
+  then commit and push.
 - **Snake colors:** the dots and snake color live in the `outputs:`
   query in `snake.yml`. `%23` is the URL-encoded `#`; the action decodes
   it. Change both the workflow and the README if you point at a
