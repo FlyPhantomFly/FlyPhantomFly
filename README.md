@@ -29,6 +29,7 @@
 <p align="center"><sub>
 <b>mcp</b>
 <a href="https://github.com/FlyPhantomFly/android-re-mcp">android-re-mcp</a> ·
+<a href="https://github.com/FlyPhantomFly/android-jadx-mcp">jadx</a> ·
 <a href="https://github.com/FlyPhantomFly/android-unidbg-mcp">unidbg</a> ·
 <a href="https://github.com/FlyPhantomFly/android-edbg-mcp">edbg</a> ·
 <a href="https://github.com/FlyPhantomFly/android-renef-mcp">renef</a><br />
@@ -43,7 +44,10 @@
 <a href="https://github.com/FlyPhantomFly/dexfile-cli">dexfile-cli</a> ·
 <a href="https://github.com/FlyPhantomFly/mitm-ca-system">mitm-ca-system</a> ·
 <a href="https://github.com/FlyPhantomFly/Function_2_C_Decompiler">Function_2_C_Decompiler</a> ·
-<a href="https://github.com/FlyPhantomFly/android-security-handbook">Android-Handbook</a><br />
+<a href="https://github.com/FlyPhantomFly/android-security-handbook">Android-Handbook</a> ·
+<a href="https://github.com/FlyPhantomFly/OnePlus11R-KernelSU-Next">OnePlus11R-kernel</a><br />
+<b>upcoming</b>
+apk-xray, static analysis of APK anti-tamper and anti-analysis defenses<br />
 <b>contact</b>
 <a href="mailto:fly.phantom.fly@gmail.com">fly.phantom.fly@gmail.com</a>
 </sub></p>

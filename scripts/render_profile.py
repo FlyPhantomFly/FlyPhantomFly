@@ -31,7 +31,7 @@ ACTIVITY_PATH = ROOT / "profile" / "activity.svg"
 LOGIN = os.environ.get("GITHUB_REPOSITORY_OWNER", "FlyPhantomFly")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 TOOLS_REPO = "android-re-mcp"
-TOOLS_FALLBACK = 97  # used if the repo description stops saying "N tools"
+TOOLS_FALLBACK = 114  # used if the repo description stops saying "N tools"
 
 QUERY = """
 query($login: String!) {
@@ -62,7 +62,7 @@ query($login: String!) {
 def tool_count(user: dict) -> int:
     """Read "N tools" from the android-re-mcp description, so the card tracks it."""
     desc = (user.get("tools") or {}).get("description") or ""
-    m = re.search(r"(\d+)\s+tools", desc)
+    m = re.search(r"(\d+)\+?\s+tools", desc)
     return int(m.group(1)) if m else TOOLS_FALLBACK
 
 
