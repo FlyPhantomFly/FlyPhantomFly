@@ -53,6 +53,17 @@ apk-xray, static analysis of APK anti-tamper and anti-analysis defenses<br />
 </sub></p>
 
 <p align="center">
+  <a href="https://t.me/+WeB9czfzI54zNWY5">
+    <img src="https://img.shields.io/badge/Telegram-Reverse%20Engineering%20Discussion-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram: Reverse Engineering Discussion" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://t.me/Fly_Phantom_Fly">
+    <img src="https://img.shields.io/badge/Telegram-%40Fly__Phantom__Fly-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram: @Fly_Phantom_Fly" />
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/FlyPhantomFly">
     <img src="https://komarev.com/ghpvc/?username=FlyPhantomFly&label=VISITORS&color=2F789F&style=flat-square" alt="visitor count" />
   </a>

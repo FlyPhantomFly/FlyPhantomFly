@@ -176,6 +176,10 @@ date.
   different file.
 - **Repo links:** the grouped strip (mcp / jadx-emu / tools) is plain
   HTML in `README.md` and mirrored in `preview.html`; add a repo to both.
+- **Telegram buttons:** the two centered badges under the grouped strip
+  (Reverse Engineering Discussion and @Fly_Phantom_Fly) are plain HTML in
+  `README.md` and mirrored in `preview.html`; edit the href and badge URL
+  in both.
 - **Visitor badge:** the komarev counter is external and counts page
   hits, not unique people. GitHub's camo proxy fetches it, so it moves
   whenever the profile is loaded.
